@@ -1,0 +1,3276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<title>Simulador do ICMS DIFAL — SEFAZ MT</title>
+<style>
+/* ============================================================
+   DESIGN SYSTEM — Simulador ICMS DIFAL — SEFAZ MT
+   Scoped: #sefaz-difal-app (Liferay safe)
+   ============================================================ */
+#sefaz-difal-app {
+  --primary-navy: #243352;
+  --blue-50: #F9FAFB; --blue-100: #F9FAFB; --blue-200: #a0c0e0; --blue-300: #82aacc;
+  --blue-600: #4578b0; --blue-700: #35639e; --blue-800: #285288; --blue-900: #1f4272;
+  --indigo-50: #eceef7; --indigo-600: #7b7ec0; --indigo-700: #6b6eb2;
+  --green-50: #f0faf2; --green-100: #e3f4e8; --green-200: #f0faf2; --green-500: #2e8a3c;
+  --green-600: #267332; --green-700: #1f6229; --green-800: #185221;
+  --emerald-600: #059669; --emerald-700: #047857;
+  --orange-50: #fff7ed; --orange-500: #f97316; --orange-600: #ea580c; --orange-700: #c2410c;
+  --amber-50: #F9FAFB; --amber-200: #fde68a; --amber-400: #fbbf24; --amber-600: #d97706;
+  --amber-800: #92400e; --amber-900: #78350f;
+  --purple-50: #f0f2fa; --purple-100: #dde1f3; --purple-200: #c7d0f0;
+  --purple-600: #7b7ec0; --purple-700: #6b6eb2; --purple-800: #001b58;
+  --red-500: #fca5a5; --red-600: #f87171; --red-800: #f87171; --pink-500: #f9a8d4;
+  --gray-50: #f9fafb; --gray-100: #F9FAFB; --gray-200: #e5e7eb; --gray-300: #d1d5db;
+  --gray-400: #9ca3af; --gray-500: #6b7280; --gray-600: #4b5563; --gray-700: #374151;
+  --gray-900: #1f2937;
+  --slate-50: #f8fafc; --slate-200: #e2e8f0;
+  --white: #ffffff;
+  --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.06), 0 2px 4px -2px rgba(0,0,0,0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.06), 0 4px 6px -4px rgba(0,0,0,0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.06), 0 8px 10px -6px rgba(0,0,0,0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,0.12);
+  --font: Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+#sefaz-difal-app *, #sefaz-difal-app *::before, #sefaz-difal-app *::after { margin:0; padding:0; box-sizing:border-box; }
+
+#sefaz-difal-app {
+  font-family: var(--font);
+  color: var(--gray-900);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  background: #fcfdff;
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+}
+
+/* Animations */
+@keyframes sefazFadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+@keyframes sefazShake { 0%,100%{transform:translateX(0)} 10%,30%,50%,70%,90%{transform:translateX(-4px)} 20%,40%,60%,80%{transform:translateX(4px)} }
+
+/* ============================================================
+   OUTER WRAPPER
+   ============================================================ */
+#sefaz-difal-app .app-wrapper {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+#sefaz-difal-app .app-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+#sefaz-difal-app .app-header-icon {
+  width: 3rem; height: 3rem; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #374151;
+  background: #c3cfe5;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 0.875rem;
+}
+#sefaz-difal-app .app-header-icon svg { width: 1.625rem; height: 1.625rem; }
+#sefaz-difal-app .app-header h1 {
+  font-size: 1.875rem; font-weight: 400; color: var(--gray-900);
+  line-height: 1.2; letter-spacing: -0.025em;
+}
+#sefaz-difal-app .app-header-desc {
+  font-size: 0.875rem; color: var(--gray-600); line-height: 1.6;
+  margin-top: 0.25rem; margin-bottom: 0; font-weight: 400;
+}
+#sefaz-difal-app .app-header {
+  margin-bottom: 2rem;
+}
+
+/* ============================================================
+   PROGRESS STEPPER
+   ============================================================ */
+#sefaz-difal-app .stepper-wrapper {
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(229,231,235,0.6);
+  padding: 1.25rem 2rem;
+  margin-bottom: 1.5rem;
+}
+#sefaz-difal-app .stepper {
+  display: flex; align-items: center; justify-content: center; gap: 0;
+}
+#sefaz-difal-app .step {
+  display: flex; align-items: center; gap: 0.625rem;
+  position: relative;
+}
+#sefaz-difal-app .step-icon-wrap {
+  position: relative; flex-shrink: 0;
+}
+#sefaz-difal-app .step-icon {
+  width: 3rem; height: 3rem; border-radius: 0.875rem;
+  display: flex; align-items: center; justify-content: center;
+  background: #c3cfe5;
+  color: #374151;
+  border: 1.5px solid #E5E7EB;
+  transition: all 300ms cubic-bezier(0.4,0,0.2,1);
+}
+#sefaz-difal-app .step-icon svg { width: 1.25rem; height: 1.25rem; }
+#sefaz-difal-app .step-badge {
+  position: absolute; bottom: -4px; right: -4px;
+  width: 1.125rem; height: 1.125rem; border-radius: 9999px;
+  font-size: 0.625rem; font-weight: 700; color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gray-400);
+  outline: 2px solid var(--white);
+  transition: all 300ms;
+}
+#sefaz-difal-app .step-text { white-space: nowrap; }
+#sefaz-difal-app .step-label {
+  font-size: 0.8125rem; font-weight: 600; color: var(--gray-400);
+  transition: color 300ms;
+}
+#sefaz-difal-app .step-sublabel {
+  font-size: 0.6875rem; color: var(--gray-400); font-weight: 400;
+  transition: color 300ms;
+}
+#sefaz-difal-app .step-line {
+  width: 3.5rem; height: 3px; background: var(--gray-200);
+  border-radius: 9999px; margin: 0 0.75rem;
+  transition: background 500ms;
+  flex-shrink: 0;
+}
+
+/* Step States */
+
+/* ACTIVE — white bg, navy border (ITCD style) */
+#sefaz-difal-app .step.active .step-icon {
+  background: #ffffff;
+  color: #243352;
+  border: 2.5px solid #243352;
+}
+#sefaz-difal-app .step.active .step-badge { background: #243352; }
+#sefaz-difal-app .step.active .step-label { color: #243352; font-weight: 700; }
+#sefaz-difal-app .step.active .step-sublabel { color: #243352; }
+
+/* COMPLETED — navy solid (ITCD style) */
+#sefaz-difal-app .step.completed .step-icon {
+  background: #243352;
+  color: #ffffff;
+  border: 2.5px solid #243352;
+}
+#sefaz-difal-app .step.completed .step-badge { background: #1a2640; }
+#sefaz-difal-app .step.completed .step-label { color: #243352; font-weight: 600; }
+#sefaz-difal-app .step.completed .step-sublabel { color: #374151; }
+
+#sefaz-difal-app .step-line.completed { background: #243352; }
+
+/* ============================================================
+   STEP PANELS (main card)
+   ============================================================ */
+#sefaz-difal-app .panel-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-2xl);
+  border: 1px solid rgba(229,231,235,0.6);
+  overflow: visible; position: relative; z-index: 2;
+}
+/* Clip rounded corners on nav-bar without parent overflow:hidden */
+#sefaz-difal-app .nav-bar { border-radius: 0 0 1rem 1rem; }
+#sefaz-difal-app .panel-body { padding: 2rem 2.5rem 1.5rem; overflow: visible; position: relative; z-index: 1; }
+#sefaz-difal-app .step-panel { display: none; }
+#sefaz-difal-app .step-panel.active { display: block; overflow: visible; }
+#sefaz-difal-app #panelResults.active { display: block !important; }
+/* .active overrides hidden attribute for active panels (AT managed via hidden attr in JS) */
+
+/* Panel Header */
+#sefaz-difal-app .panel-header {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+#sefaz-difal-app #wrapperNao .panel-header {
+  margin-bottom: 0;
+  padding-bottom: 0.75rem;
+  border-bottom: none;
+}
+#sefaz-difal-app .panel-header-icon {
+  width: 2.75rem; height: 2.75rem; border-radius: 0.875rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  background: #c3cfe5;
+  color: #374151;
+  border: 1.5px solid #E5E7EB;
+}
+#sefaz-difal-app .panel-header-icon svg { width: 1.25rem; height: 1.25rem; }
+#sefaz-difal-app .panel-header h2 {
+  font-size: 1.125rem; font-weight: 400; line-height: 1.3;
+  color: var(--gray-900);
+}
+#sefaz-difal-app .panel-header p {
+  font-size: 0.875rem; color: var(--gray-600); font-weight: 400;
+}
+
+/* Panel icon colors per step */
+
+/* ============================================================
+   FORM ELEMENTS
+   ============================================================ */
+/* Labels */
+#sefaz-difal-app .field-label {
+  display: flex; align-items: center; gap: 0.375rem;
+  font-size: 0.875rem; font-weight: 600; color: var(--gray-900);
+  margin-bottom: 0.5rem; line-height: 1.5;
+  /* Ensure label element renders same as div */
+  width: 100%;
+  cursor: default;
+}
+#sefaz-difal-app .field-label .icon { color: var(--gray-500); flex-shrink: 0; }
+#sefaz-difal-app .field-label .icon svg { width: 1rem; height: 1rem; }
+#sefaz-difal-app .field-label .icon-circle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6rem; height: 1.6rem; border-radius: 9999px;
+  background: #c3cfe5; border: 1.5px solid #E5E7EB;
+  color: #374151; flex-shrink: 0;
+}
+#sefaz-difal-app .field-label .icon-circle svg { width: 0.875rem; height: 0.875rem; }
+#sefaz-difal-app .field-label .req { color: #d4a0a0; margin-left: 0.125rem; }
+#sefaz-difal-app .field-helper {
+  font-size: 0.75rem; color: var(--gray-500); font-weight: 400;
+  margin-top: 0.375rem; line-height: 1.5;
+}
+
+
+/* ============================================================
+   MODE SELECTOR CARDS
+   ============================================================ */
+#sefaz-difal-app .mode-card {
+  display: flex; align-items: flex-start; gap: 0;
+  background: #ffffff;
+  border: 2px solid #E5E7EB;
+  border-radius: 0.875rem; padding: 1.5rem 1.75rem;
+  cursor: pointer; transition: border-color 150ms, box-shadow 150ms;
+  flex: 1;
+}
+#sefaz-difal-app .mode-card:hover { border-color: #9CA3AF; }
+#sefaz-difal-app .mode-card.active {
+  border-color: #243352;
+  box-shadow: 0 0 0 3px rgba(36,51,82,0.10);
+  background: #ffffff;
+}
+#sefaz-difal-app .mode-card-text { display: flex; flex-direction: column; gap: 0.25rem; }
+#sefaz-difal-app .mode-card-title { font-size: 1rem; font-weight: 400; color: #111827; }
+#sefaz-difal-app .mode-card.active .mode-card-title { color: #243352; }
+#sefaz-difal-app .mode-card-desc { font-size: 0.8125rem; color: #6B7280; line-height: 1.55; text-align: justify; }
+
+/* NC result cards — styles merged into main result-mcard block below */
+#sefaz-difal-app .nc-codigos {
+  margin-top: 1rem;
+  background: var(--gray-50); border: 1px solid var(--gray-200);
+  border-radius: 0.75rem; padding: 1rem 1.25rem;
+  font-size: 0.82rem; color: var(--gray-700);
+}
+#sefaz-difal-app .nc-codigos strong { color: var(--navy,#243352); }
+#sefaz-difal-app .nc-codigos-title {
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.07em; color: var(--gray-500); margin-bottom: 0.5rem;
+}
+#sefaz-difal-app .nc-cod-row { display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid var(--gray-200); }
+#sefaz-difal-app .nc-cod-row:last-child { border-bottom: none; }
+
+/* ============================================================
+   TOOLTIP / POPOVER
+   ============================================================ */
+#sefaz-difal-app .tooltip-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: auto; height: auto; border-radius: 0;
+  background: none; border: none;
+  color: #24522b; cursor: pointer; flex-shrink: 0;
+  font-size: 0.8rem; font-weight: 700; font-family: var(--font);
+  line-height: 1; padding: 0; margin-left: 0.25rem;
+  transition: color 150ms; vertical-align: middle;
+}
+#sefaz-difal-app .tooltip-btn:hover {
+  color: #163b1d;
+}
+#sefaz-difal-app .tooltip-btn:focus-visible {
+  outline: 2px solid #24522b; outline-offset: 2px;
+}
+#sefaz-difal-app .tooltip-anchor {
+  position: relative;
+  overflow: visible !important;
+  z-index: 3;
+}
+#sefaz-difal-app .tooltip-anchor:has(.tooltip-popover.open) {
+  z-index: 100;
+}
+#sefaz-difal-app .tooltip-popover {
+  display: none;
+  position: absolute; left: 0; top: calc(100% + 0.5rem); z-index: 9999;
+  width: min(520px, calc(100vw - 2rem));
+  background: var(--white);
+  border: 2px solid #b0cfb4;
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-xl);
+  padding: 1.25rem 1.375rem 1.125rem;
+  animation: sefazFadeIn 0.18s ease-out;
+}
+#sefaz-difal-app .tooltip-popover.open { display: block; }
+#sefaz-difal-app .tooltip-popover-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 0.75rem; gap: 0.5rem;
+}
+#sefaz-difal-app .tooltip-popover-title {
+  font-size: 0.875rem; font-weight: 700; color: #24522b;
+  display: flex; align-items: center; gap: 0.375rem;
+}
+#sefaz-difal-app .tooltip-popover-title svg {
+  width: 0.9375rem; height: 0.9375rem; color: #24522b; flex-shrink: 0;
+}
+#sefaz-difal-app .tooltip-close-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 1.5rem; height: 1.5rem; border-radius: 9999px;
+  background: var(--gray-100); border: none; cursor: pointer;
+  color: var(--gray-500); flex-shrink: 0; transition: background 150ms;
+  font-family: var(--font);
+}
+#sefaz-difal-app .tooltip-close-btn:hover { background: var(--gray-200); color: var(--gray-700); }
+#sefaz-difal-app .tooltip-popover-body {
+  font-size: 0.8125rem; color: var(--gray-700); line-height: 1.65; text-align: justify;
+}
+#sefaz-difal-app .tooltip-popover-body p { margin-bottom: 0.5rem; }
+#sefaz-difal-app .tooltip-popover-body p:last-child { margin-bottom: 0; }
+#sefaz-difal-app .tooltip-section-label {
+  font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; color: #24522b;
+  margin: 0.625rem 0 0.25rem;
+}
+#sefaz-difal-app .tooltip-list {
+  list-style: none; margin: 0 0 0.5rem; padding: 0;
+}
+#sefaz-difal-app .tooltip-list li {
+  padding: 0.25rem 0 0.25rem 1.25rem; position: relative;
+  font-size: 0.8125rem; color: var(--gray-700); line-height: 1.6;
+}
+#sefaz-difal-app .tooltip-list li::before {
+  content: "—"; position: absolute; left: 0;
+  color: #b0cfb4; font-weight: 700;
+}
+#sefaz-difal-app .tooltip-alert {
+  background: transparent; border: 2px solid #f9f4f4;
+
+  border-radius: 0.5rem; padding: 0.625rem 0.75rem;
+  margin-top: 0.625rem; font-size: 0.8rem; color: #7a5010;
+  line-height: 1.55;
+}
+#sefaz-difal-app .tooltip-alert strong {
+  display: block; margin-bottom: 0.2rem;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--amber-800);
+}
+#sefaz-difal-app .tooltip-alert ul {
+  list-style: none; margin: 0.25rem 0 0; padding: 0;
+}
+#sefaz-difal-app .tooltip-alert ul li {
+  padding-left: 1rem; position: relative; margin-bottom: 0.2rem;
+}
+#sefaz-difal-app .tooltip-alert ul li::before {
+  content: "⚠"; position: absolute; left: 0; font-size: 0.65rem;
+}
+#sefaz-difal-app .tooltip-law {
+  margin-top: 0.625rem; padding-top: 0.5rem;
+  border-top: 1.5px solid var(--gray-200);
+  font-size: 0.75rem; color: var(--gray-500);
+}
+#sefaz-difal-app .tooltip-law strong { color: var(--gray-600); font-weight: 600; }
+
+/* Inputs */
+#sefaz-difal-app .form-input,
+#sefaz-difal-app .form-select {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-size: 1rem; font-weight: 400;
+  font-family: var(--font);
+  color: var(--gray-900);
+  background: var(--white);
+  border: 2px solid var(--gray-200);
+  border-radius: 0.75rem;
+  transition: all 150ms cubic-bezier(0.4,0,0.2,1);
+  outline: none;
+  box-shadow: var(--shadow-sm);
+}
+#sefaz-difal-app .form-select {
+  font-weight: 400; font-size: 0.875rem;
+  appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%234B5563' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+#sefaz-difal-app .form-input:hover, #sefaz-difal-app .form-select:hover {
+  border-color: var(--gray-300);
+  box-shadow: var(--shadow-md);
+}
+#sefaz-difal-app .form-input:focus { border-color: var(--green-500); box-shadow: 0 0 0 2px rgba(140,197,156,0.08); }
+#sefaz-difal-app .form-select:focus { border-color: var(--blue-600); box-shadow: 0 0 0 2px rgba(122,158,200,0.08); }
+#sefaz-difal-app .form-input:disabled { background: var(--gray-100); color: var(--gray-500); cursor: not-allowed; border-color: var(--gray-200); opacity: 0.5; }
+
+/* Input with R$ prefix */
+#sefaz-difal-app .input-currency { position: relative; }
+#sefaz-difal-app .input-currency .prefix {
+  position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+  font-size: 1rem; font-weight: 400; color: var(--gray-500);
+  pointer-events: none;
+}
+#sefaz-difal-app .input-currency .form-input { padding-left: 3rem; }
+
+/* Error state */
+#sefaz-difal-app .form-input.input-error, #sefaz-difal-app .form-select.input-error {
+  border-color: #f87171; box-shadow: 0 0 0 2px rgba(220,38,38,0.08);
+}
+#sefaz-difal-app .toggle-card.input-error { border-color: #fde8e8 !important; }
+#sefaz-difal-app .error-message {
+  background: transparent;
+  border: 2px solid #f87171;
+  border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 1.5rem;
+  animation: sefazShake 0.5s ease-in-out;
+}
+#sefaz-difal-app .error-message-title {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-weight: 600; color: #111827; margin-bottom: 0.5rem; font-size: 0.9375rem;
+}
+#sefaz-difal-app .error-message-list { list-style: none; }
+#sefaz-difal-app .error-message-list li {
+  padding: 0.25rem 0; color: var(--gray-600); font-size: 0.875rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+#sefaz-difal-app .error-message-list li::before { content: "→"; color: var(--gray-400); font-weight: bold; }
+
+/* ============================================================
+   TOGGLE CARDS (Importada / Simples Nacional)
+   ============================================================ */
+#sefaz-difal-app .toggle-cards-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+#sefaz-difal-app .toggle-card {
+  background: #ffffff;
+  border: 2px solid #E5E7EB;
+  border-radius: 0.875rem; padding: 1.25rem;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+#sefaz-difal-app .toggle-card:hover { border-color: #9CA3AF; }
+#sefaz-difal-app #cardImportada,
+#sefaz-difal-app #cardSimplesMerc,
+#sefaz-difal-app #cardSimplesFrete {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+#sefaz-difal-app .toggle-card.green,
+#sefaz-difal-app .toggle-card.purple,
+#sefaz-difal-app .toggle-card.orange {
+  background: #ffffff;
+  border-color: #E5E7EB !important;
+}
+#sefaz-difal-app .toggle-card.green:hover,
+#sefaz-difal-app .toggle-card.purple:hover,
+#sefaz-difal-app .toggle-card.orange:hover { border-color: #9CA3AF; }
+
+#sefaz-difal-app .toggle-card-label {
+  display: flex; align-items: center; gap: 0.375rem;
+  font-size: 0.875rem; font-weight: 700; color: var(--gray-900);
+  margin-bottom: 0.75rem;
+}
+#sefaz-difal-app .toggle-card-label .icon { color: var(--gray-500); }
+#sefaz-difal-app .toggle-card-label .icon svg { width: 1rem; height: 1rem; }
+
+/* Toggle buttons */
+#sefaz-difal-app .toggle-group {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+}
+#sefaz-difal-app .toggle-item { position: relative; }
+#sefaz-difal-app .toggle-item input { position: absolute; opacity: 0; cursor: pointer; }
+#sefaz-difal-app .toggle-btn {
+  display: flex; align-items: center; justify-content: center;
+  padding: 0.75rem 1rem;
+  background: var(--white);
+  border: 2px solid #E5E7EB; border-radius: 0.5rem;
+  font-size: 0.875rem; font-weight: 500; color: var(--gray-700);
+  cursor: pointer;
+  transition: all 150ms cubic-bezier(0.4,0,0.2,1);
+  min-height: 2.75rem;
+}
+#sefaz-difal-app .toggle-item input:hover + .toggle-btn {
+  background: var(--white);
+  border-color: var(--gray-300);
+  box-shadow: none;
+}
+/* hover por família de cor */
+#sefaz-difal-app .toggle-item input:hover + .toggle-btn.act-blue { border-color: #9CA3AF; }
+#sefaz-difal-app .toggle-item input:hover + .toggle-btn.act-green { border-color: #9CA3AF; }
+#sefaz-difal-app .toggle-item input:hover + .toggle-btn.act-purple { border-color: #9CA3AF; }
+#sefaz-difal-app .toggle-item input:hover + .toggle-btn.act-orange { border-color: #9CA3AF; }
+#sefaz-difal-app .toggle-item input:hover + .toggle-btn.act-amber { border-color: #9CA3AF; }
+#sefaz-difal-app .toggle-item input:checked + .toggle-btn {
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transform: scale(1.02);
+  font-weight: 400;
+}
+/* Active state — all colors → ITCD navy */
+#sefaz-difal-app .toggle-item input:checked + .toggle-btn.act-blue,
+#sefaz-difal-app .toggle-item input:checked + .toggle-btn.act-green,
+#sefaz-difal-app .toggle-item input:checked + .toggle-btn.act-purple {
+  color: #243352; font-weight: 600;
+  border: 2px solid #243352;
+  background: #ffffff;
+}
+
+/* ── Benefícios Fiscais active — ITCD navy ── */
+#sefaz-difal-app .toggle-group-h .toggle-item input:checked + .toggle-btn.act-purple,
+#sefaz-difal-app .toggle-card.purple .toggle-item input:checked + .toggle-btn.act-purple {
+  color: #243352; font-weight: 600;
+  border: 2px solid #243352; background: #ffffff;
+}
+/* ── Conv 52/91 tipo: unselected #E5E7EB, selected #243352 bg ── */
+#sefaz-difal-app .toggle-card.purple .toggle-item input:checked + .toggle-btn.act-green {
+  background: #243352; color: #ffffff;
+  border: 2px solid #243352; font-weight: 600;
+}
+#sefaz-difal-app .toggle-card.purple .toggle-item .toggle-btn.act-green {
+  border: 2px solid #E5E7EB;
+}
+/* Card Tipo da mercadoria: borda verde quando qualquer filho está marcado */
+#sefaz-difal-app .toggle-card:has(input:checked) {
+  border-color: #243352;
+  box-shadow: 0 0 0 3px rgba(36,51,82,0.08);
+}
+/* Sombra acinzentada leve nos botões não selecionados do grupo de benefícios */
+#sefaz-difal-app .toggle-group-h .toggle-btn {
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); border: 1.5px solid #E5E7EB;
+}
+#sefaz-difal-app .toggle-group-h .toggle-item input:checked + .toggle-btn {
+  box-shadow: var(--shadow-sm);
+}
+/* Orange active */
+#sefaz-difal-app .toggle-item input:checked + .toggle-btn.act-orange {
+  color: #243352; font-weight: 600; border: 2px solid #243352; background: #ffffff;
+}
+/* Amber/beige active — para card Transportadora */
+#sefaz-difal-app .toggle-item input:checked + .toggle-btn.act-amber {
+  color: #243352; font-weight: 600; border: 2px solid #243352; background: #ffffff;
+}
+#sefaz-difal-app .toggle-btn.act-amber { color: #7a6040; }
+
+/* Radio horizontal for benefícios */
+#sefaz-difal-app .toggle-group-h {
+  display: flex; flex-wrap: wrap; gap: 0.75rem;
+}
+#sefaz-difal-app .toggle-group-h .toggle-item { flex: 1 1 auto; }
+
+/* Grid for 2-col inputs */
+#sefaz-difal-app .fields-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; overflow: visible; position: relative; }
+#sefaz-difal-app .field-block { margin-bottom: 0; overflow: visible; }
+
+/* ============================================================
+   FECEP CARD
+   ============================================================ */
+#sefaz-difal-app .fecep-card-ds {
+  display: flex; align-items: center; gap: 0.75rem;
+  background: #ffffff;
+  border: 2px solid #E5E7EB;
+  border-radius: 0.875rem; padding: 1rem 1.25rem;
+  cursor: pointer;
+  transition: border-color 150ms, box-shadow 150ms;
+  margin-top: 1.25rem;
+}
+#sefaz-difal-app .fecep-card-ds:hover { }
+#sefaz-difal-app .fecep-card-ds:has(input:checked) {
+  background: #f0ede8;
+  border-color: #b0a896;
+  box-shadow: 0 4px 12px rgba(50,90,75,0.12);
+}
+#sefaz-difal-app .fecep-card-ds input[type="checkbox"] {
+  width: 1.25rem; height: 1.25rem; cursor: pointer; flex-shrink: 0;
+  accent-color: var(--blue-700);
+}
+#sefaz-difal-app .fecep-card-ds:has(input:checked) input[type="checkbox"] {
+  accent-color: #4a3f32;
+}
+#sefaz-difal-app .fecep-text-title {
+  font-size: 0.875rem; font-weight: 700; color: #111827;
+  display: flex; align-items: center; gap: 0.375rem;
+}
+#sefaz-difal-app .fecep-text-title svg { width: 1rem; height: 1rem; color: #374151; }
+#sefaz-difal-app .fecep-text-desc {
+  font-size: 0.75rem; color: #6B7280; font-weight: 400;
+  line-height: 1.5; margin-top: 0.125rem;
+}
+#sefaz-difal-app .fecep-card-ds:has(input:checked) .fecep-text-title { color: #4a3f32; }
+#sefaz-difal-app .fecep-card-ds:has(input:checked) .fecep-text-title svg { color: #4a3f32; }
+#sefaz-difal-app .fecep-card-ds:has(input:checked) .fecep-text-desc { color: #5a4f3f; }
+
+/* Additional values card */
+#sefaz-difal-app .values-card {
+  background: var(--gray-50);
+  border: 2px solid var(--gray-200); border-radius: 0.75rem;
+  padding: 1.5rem; margin-top: 1.25rem;
+  transition: border-color 150ms;
+  overflow: visible;
+}
+#sefaz-difal-app .values-card:hover { border-color: var(--gray-300); }
+#sefaz-difal-app .values-card-title {
+  font-size: 1.125rem; font-weight: 400; color: var(--gray-900);
+  margin-bottom: 1rem;
+}
+/* Slightly larger labels for Frete/IPI/Seguro/Outros/ICMS-frete fields */
+#sefaz-difal-app #container-difal__inputs .field-label {
+  font-size: 0.9375rem;
+}
+
+/* ============================================================
+   NAVIGATION BAR
+   ============================================================ */
+#sefaz-difal-app .nav-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 2.5rem;
+  border-top: 1.5px solid var(--gray-200);
+  background: var(--gray-50);
+}
+#sefaz-difal-app .nav-left { display: flex; gap: 0.75rem; }
+#sefaz-difal-app .nav-right { display: flex; gap: 0.75rem; }
+
+/* Btn Voltar (tertiary) */
+#sefaz-difal-app .btn-back {
+  padding: 0.5rem 1rem;
+  background: var(--white); color: var(--gray-700);
+  border: 2px solid var(--gray-300); border-radius: 0.75rem;
+  font-family: var(--font); font-size: 0.875rem; font-weight: 600;
+  cursor: pointer; box-shadow: var(--shadow-sm);
+  transition: all 150ms;
+}
+#sefaz-difal-app .btn-back:hover { background: var(--gray-50); border-color: var(--gray-400); }
+#sefaz-difal-app .btn-back:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Btn Limpar (secondary) */
+#sefaz-difal-app .btn-clear {
+  padding: 0.75rem 1.5rem;
+  background: var(--white); color: var(--gray-700);
+  border: 2px solid var(--gray-300); border-radius: 0.75rem;
+  font-family: var(--font); font-size: 0.875rem; font-weight: 600;
+  cursor: pointer; box-shadow: var(--shadow-sm);
+  display: flex; align-items: center; gap: 0.375rem;
+  transition: all 150ms;
+}
+#sefaz-difal-app .btn-clear:hover { background: var(--gray-50); border-color: var(--gray-400); box-shadow: var(--shadow-md); }
+#sefaz-difal-app .btn-clear svg { width: 1rem; height: 1rem; }
+
+/* Btn Avançar (primary) */
+#sefaz-difal-app .btn-next {
+  padding: 0.75rem 2rem;
+  background: #3241b1; color: #ffffff;
+  border: 2px solid #3241b1; border-radius: 0.75rem;
+  font-family: var(--font); font-size: 0.875rem; font-weight: 700;
+  cursor: pointer; box-shadow: 0 2px 8px rgba(50,65,177,0.18);
+  display: flex; align-items: center; gap: 0.375rem;
+  transition: all 150ms;
+}
+#sefaz-difal-app .btn-next:hover { background: #2535a0; border-color: #2535a0; box-shadow: 0 4px 12px rgba(50,65,177,0.28); }
+#sefaz-difal-app .btn-next svg { width: 1rem; height: 1rem; }
+
+/* Btn Calcular (success) */
+#sefaz-difal-app .btn-calc {
+  padding: 0.75rem 2rem;
+  background: #3241b1; color: #ffffff;
+  border: 2px solid #3241b1; border-radius: 0.75rem;
+  font-family: var(--font); font-size: 0.875rem; font-weight: 700;
+  cursor: pointer; box-shadow: 0 2px 8px rgba(50,65,177,0.18);
+  display: flex; align-items: center; gap: 0.375rem;
+  transition: all 150ms;
+}
+#sefaz-difal-app .btn-calc svg { width: 0.875rem; height: 0.875rem; }
+#sefaz-difal-app .btn-calc:hover { background: #2535a0; border-color: #2535a0; box-shadow: 0 4px 12px rgba(50,65,177,0.28); }
+
+/* ============================================================
+   RESULTS
+   ============================================================ */
+#sefaz-difal-app .results-section { padding: 2rem 2.5rem;  }
+
+/* Result Header (green bar) */
+#sefaz-difal-app .result-header-bar {
+  background: var(--green-50);
+  padding: 1.25rem 1.5rem; border-radius: 1rem 1rem 0 0;
+  color: var(--green-800); position: relative; overflow: hidden;
+  border-bottom: 2px solid var(--green-500);
+}
+#sefaz-difal-app .result-header-bar h3 {
+  font-size: 1rem; font-weight: 700; position: relative; z-index: 1;
+}
+
+/* Metric cards */
+#sefaz-difal-app .result-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+#sefaz-difal-app .metric-card {
+  position: relative; padding: 1.5rem; border-radius: 1rem;
+  transition: border-color 150ms; overflow: hidden;
+}
+#sefaz-difal-app .metric-card.blue {
+  background: var(--blue-50);
+  border: 2px solid var(--blue-200);
+}
+#sefaz-difal-app .metric-card.blue:hover { border-color: var(--blue-300); }
+#sefaz-difal-app .metric-card.amber {
+  background: var(--amber-50);
+  border: 2px solid var(--amber-400);
+}
+#sefaz-difal-app .metric-label {
+  font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; margin-bottom: 0.375rem; line-height: 1.5;
+}
+#sefaz-difal-app .metric-card.blue .metric-label { color: var(--blue-800); }
+#sefaz-difal-app .metric-card.blue .metric-value { color: var(--blue-700); }
+#sefaz-difal-app .metric-card.amber .metric-label { color: var(--amber-900); }
+#sefaz-difal-app .metric-card.amber .metric-value { color: var(--amber-900); }
+#sefaz-difal-app .metric-value { font-size: 1.875rem; font-weight: 700; line-height: 1.2; }
+
+/* DIFAL Highlight Card */
+#sefaz-difal-app .difal-highlight {
+  background: #f5ebe2;
+  padding: 2rem; border-radius: 1rem; color: var(--gray-900);
+  border: 2px solid #c8b0a0;
+  box-shadow: var(--shadow-md); overflow: hidden; margin-top: 1.25rem;
+  position: relative;
+}
+#sefaz-difal-app .difal-highlight .metric-label { color: var(--orange-700); }
+#sefaz-difal-app .difal-highlight .metric-value { color: var(--gray-900); font-size: 3rem; }
+
+/* Total green */
+#sefaz-difal-app .total-card {
+  background: var(--green-50);
+  padding: 1.5rem; border-radius: 1rem; color: var(--gray-900);
+  border: 2px solid var(--green-500);
+  box-shadow: var(--shadow-sm); margin-top: 1rem;
+}
+#sefaz-difal-app .total-card .metric-label { color: var(--green-800); }
+#sefaz-difal-app .total-card .metric-value { color: var(--green-800); font-size: 1.875rem; }
+
+/* Neutral DIFAL zero */
+#sefaz-difal-app .difal-zero {
+  background: var(--white); border: 2px solid var(--gray-200);
+  padding: 2rem; border-radius: 1rem; margin-top: 1.25rem;
+  box-shadow: var(--shadow-md);
+}
+#sefaz-difal-app .difal-zero .metric-label { color: var(--gray-600); }
+#sefaz-difal-app .difal-zero .metric-value { color: var(--gray-700); font-size: 1.875rem; }
+#sefaz-difal-app .difal-zero .difal-note {
+  font-size: 0.875rem; color: var(--gray-600); margin-top: 0.5rem; font-weight: 400;
+}
+
+/* Codes card */
+#sefaz-difal-app .codes-card-ds {
+  background: var(--blue-50);
+  color: var(--gray-900); padding: 1.5rem; border-radius: 1rem;
+  margin-top: 1rem; border: 2px solid var(--blue-200);
+  box-shadow: var(--shadow-sm);
+}
+#sefaz-difal-app .codes-card-ds .codes-title {
+  font-size: 0.875rem; font-weight: 700; margin-bottom: 0.5rem;
+  text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue-700);
+}
+#sefaz-difal-app .codes-card-ds .codes-content { font-size: 0.875rem; line-height: 1.8; color: var(--gray-700); }
+#sefaz-difal-app .codes-card-ds strong { font-weight: 700; color: var(--gray-900); }
+
+/* Emission link */
+#sefaz-difal-app .emission-link {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--blue-50);
+  color: var(--blue-700); border: 2px solid var(--blue-200);
+  padding: 0.75rem 1.5rem; border-radius: 0.75rem;
+  text-decoration: none; font-weight: 700; font-size: 0.875rem;
+  margin-top: 1.25rem; transition: all 150ms;
+  box-shadow: var(--shadow-sm);
+}
+#sefaz-difal-app .emission-link:hover { background: var(--blue-100); border-color: var(--blue-300); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+
+/* ============================================================
+   RESULTS — layout "Resumo Geral" (padrão simulador ITCD)
+   ============================================================ */
+
+/* Cabeçalho do resultado */
+#sefaz-difal-app .result-header-row {
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.5rem;
+  margin-bottom: 0.875rem;
+}
+#sefaz-difal-app .result-titulo {
+  font-size: 1.125rem; font-weight: 400; color: var(--gray-900);
+}
+#sefaz-difal-app .result-timestamp {
+  font-size: 0.75rem; color: var(--gray-400); font-weight: 400;
+  white-space: nowrap;
+}
+
+/* Aviso estimativo */
+#sefaz-difal-app .result-aviso {
+  display: flex; gap: 0.75rem; align-items: flex-start;
+  background: #e7e8e8; border: 1.5px solid #b0b3b5;
+  border-radius: 0.625rem; padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+#sefaz-difal-app .result-aviso-icon {
+  flex-shrink: 0; color: #FF8400; margin-top: 0.1rem;
+}
+#sefaz-difal-app .result-aviso-icon svg { width: 1.125rem; height: 1.125rem; }
+#sefaz-difal-app .result-aviso-titulo {
+  font-size: 0.8125rem; font-weight: 700; color: #1f2937; display: block; margin-bottom: 0.25rem;
+}
+#sefaz-difal-app .result-aviso-texto {
+  font-size: 0.75rem; color: #374151; line-height: 1.5;
+}
+
+/* Grade de cards de métricas */
+#sefaz-difal-app .result-cards-row {
+  display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1rem;
+}
+#sefaz-difal-app .result-cards-row.cols-2 { grid-template-columns: 1fr 1fr; }
+#sefaz-difal-app .result-cards-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* Card de métrica individual */
+#sefaz-difal-app .result-mcard {
+  flex: 1; min-width: 140px;
+  background: #ffffff;
+  border: 1.5px solid #c3cfe5;
+  border-radius: 0.875rem;
+  padding: 1rem 1.25rem;
+  display: flex; flex-direction: column; gap: 0.25rem;
+}
+#sefaz-difal-app .result-mcard-label {
+  font-size: 0.75rem; font-weight: 500; color: #6B7280;
+  text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.3;
+}
+#sefaz-difal-app .result-mcard-value {
+  font-size: 1.375rem; font-weight: 700; color: #111827; line-height: 1.2;
+}
+
+/* Card "Total a Recolher" */
+#sefaz-difal-app .result-mcard.total {
+  background: #e0e5c2; border-color: #b8c294;
+}
+#sefaz-difal-app .result-mcard.total .result-mcard-label { color: #4a5224; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+#sefaz-difal-app .result-mcard.total .result-mcard-value { color: #2e3516; font-size: 1.625rem; font-weight: 700; letter-spacing: -0.02em; }
+
+/* Card FECEP */
+#sefaz-difal-app .result-mcard.fecep {
+  background: #f0ede8; border-color: #b0a896;
+  box-shadow: 0 2px 8px rgba(50,90,75,0.12);
+}
+#sefaz-difal-app .result-mcard.fecep .result-mcard-label { color: #4a3f32; }
+#sefaz-difal-app .result-mcard.fecep .result-mcard-value { color: #4a3f32; font-size: 1.5rem; }
+
+/* Card FUNGEFAZ */
+#sefaz-difal-app .result-mcard.fungefaz {
+  background: var(--green-50); border-color: var(--green-200);
+  box-shadow: 0 4px 12px rgba(30,120,70,0.1);
+}
+#sefaz-difal-app .result-mcard.fungefaz .result-mcard-label { color: var(--green-700); }
+#sefaz-difal-app .result-mcard.fungefaz .result-mcard-value { color: var(--green-600); font-size: 1.5rem; }
+
+/* NC result cards row — flex layout for NC panel */
+#sefaz-difal-app #nc-result-cards.result-cards-row {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+}
+#sefaz-difal-app #nc-result-cards .result-mcard {
+  flex: 1; min-width: 160px;
+}
+
+/* Zero DIFAL */
+#sefaz-difal-app .result-mcard.zero .result-mcard-value { color: var(--gray-400); }
+#sefaz-difal-app .result-mcard.zero-note {
+  font-size: 0.75rem; color: var(--gray-500); margin-top: 0.375rem; font-weight: 400;
+  display: block;
+}
+
+/* Códigos inline na nav-bar */
+#sefaz-difal-app .result-codes-inline {
+  font-size: 0.75rem; color: var(--gray-700);
+  line-height: 1.6; text-align: right; padding-right: 0.5rem;
+  border-right: 1px solid var(--gray-200);
+  margin-right: 0.25rem;
+}
+#sefaz-difal-app .result-codes-inline .cod-label {
+  font-size: 0.625rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--gray-500); display: block; margin-bottom: 0.1rem;
+}
+#sefaz-difal-app .result-codes-inline strong { color: var(--gray-900); font-weight: 700; }
+
+/* Btn emitir */
+#sefaz-difal-app .btn-emitir {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  background: #3241b1; color: #ffffff;
+  border: 2px solid #3241b1; border-radius: 0.625rem;
+  padding: 0.5rem 1rem;
+  font-family: var(--font); font-size: 0.8125rem; font-weight: 700;
+  text-decoration: none; cursor: pointer;
+  transition: all 150ms; box-shadow: 0 2px 8px rgba(50,65,177,0.18);
+}
+#sefaz-difal-app .btn-emitir:hover { background: #2535a0; border-color: #2535a0; box-shadow: 0 4px 12px rgba(50,65,177,0.28); }
+#sefaz-difal-app .btn-emitir svg { width: 1rem; height: 1rem; }
+
+/* Responsive result */
+@media (max-width: 767px) {
+  #sefaz-difal-app .result-cards-row.cols-2,
+  #sefaz-difal-app .result-cards-row.cols-3 { grid-template-columns: 1fr 1fr; }
+  #sefaz-difal-app .result-mcard.total { grid-column: 1 / -1; }
+  #sefaz-difal-app .result-codes-inline { display: none; }
+}
+@media (max-width: 480px) {
+  #sefaz-difal-app .result-cards-row.cols-2,
+  #sefaz-difal-app .result-cards-row.cols-3 { grid-template-columns: 1fr; }
+}
+#sefaz-difal-app .memoria-calculo {
+  margin-top: 1.25rem; background: var(--white);
+  border: 1.5px solid var(--gray-200); border-radius: 0.875rem;
+  overflow: hidden;
+}
+
+/* Header clicável */
+#sefaz-difal-app .memoria-toggle-btn {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem; padding: 0.875rem 1.25rem;
+  background: var(--gray-50); border: none; cursor: pointer;
+  font-family: var(--font); text-align: left;
+  border-bottom: 1.5px solid var(--gray-200);
+  transition: background 150ms;
+}
+#sefaz-difal-app .memoria-toggle-btn:hover { background: var(--blue-50); }
+#sefaz-difal-app .memoria-toggle-btn[aria-expanded="true"] { background: var(--blue-50); border-bottom-color: var(--blue-100); }
+#sefaz-difal-app .memoria-toggle-left { display: flex; align-items: center; gap: 0.5rem; }
+#sefaz-difal-app .memoria-toggle-btn svg.icon-calc { width: 1rem; height: 1rem; color: var(--blue-600); flex-shrink: 0; }
+#sefaz-difal-app .memoria-title { font-size: 0.8125rem; font-weight: 700; color: var(--gray-800); }
+#sefaz-difal-app .memoria-toggle-badge {
+  font-size: 0.625rem; font-weight: 700; color: var(--blue-700);
+  background: #c3cfe5; border-radius: 9999px;
+  padding: 0.125rem 0.5rem; letter-spacing: 0.04em; text-transform: uppercase;
+}
+#sefaz-difal-app .memoria-chevron {
+  width: 1rem; height: 1rem; color: var(--gray-400); flex-shrink: 0;
+  transition: transform 250ms cubic-bezier(0.4,0,0.2,1);
+}
+#sefaz-difal-app .memoria-toggle-btn[aria-expanded="true"] .memoria-chevron { transform: rotate(180deg); }
+
+/* Corpo colapsável */
+#sefaz-difal-app .memoria-body { display: none; }
+#sefaz-difal-app .memoria-body.open { display: block; }
+#sefaz-difal-app .memoria-content { padding: 0; }
+
+/* Seções como acordeão */
+#sefaz-difal-app .mem-secao {
+  border-bottom: 1px solid var(--gray-100);
+}
+#sefaz-difal-app .mem-secao:last-child { border-bottom: none; }
+#sefaz-difal-app .mem-secao-btn {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 0.625rem 1.25rem;
+  background: none; border: none; cursor: pointer;
+  font-family: var(--font); text-align: left;
+  transition: background 120ms;
+}
+#sefaz-difal-app .mem-secao-btn:hover { background: var(--gray-50); }
+#sefaz-difal-app .mem-secao-title {
+  font-size: 0.6875rem; font-weight: 700; color: var(--blue-700);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+#sefaz-difal-app .mem-secao-chevron {
+  width: 0.875rem; height: 0.875rem; color: var(--gray-300); flex-shrink: 0;
+  transition: transform 200ms;
+}
+#sefaz-difal-app .mem-secao-btn[aria-expanded="true"] .mem-secao-chevron { transform: rotate(180deg); }
+#sefaz-difal-app .mem-secao-body { display: none; padding: 0 1.25rem 0.75rem; }
+#sefaz-difal-app .mem-secao-body.open { display: block; }
+
+/* Linhas da memória — 2 colunas limpo */
+#sefaz-difal-app .mem-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 0.3125rem 0;
+  font-size: 0.8125rem;
+  border-bottom: 1px solid var(--gray-100);
+}
+#sefaz-difal-app .mem-row:last-child { border-bottom: none; }
+#sefaz-difal-app .mem-row.destaque {
+  background: var(--blue-50); margin: 0.25rem -1.25rem;
+  padding: 0.5rem 1.25rem; border-radius: 0; border-bottom: none;
+  font-weight: 600;
+}
+#sefaz-difal-app .mem-row.total {
+  border-top: 1.5px solid var(--blue-600); border-bottom: none;
+  margin-top: 0.5rem; padding-top: 0.5rem; font-weight: 700;
+}
+#sefaz-difal-app .mem-lbl { color: var(--gray-600); font-weight: 400; flex: 1; padding-right: 1rem; line-height: 1.4; }
+#sefaz-difal-app .mem-row.destaque .mem-lbl { color: var(--blue-800); font-weight: 600; }
+#sefaz-difal-app .mem-row.total .mem-lbl { color: var(--gray-900); font-weight: 700; }
+#sefaz-difal-app .mem-val {
+  color: var(--gray-900); font-weight: 700;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+#sefaz-difal-app .mem-row.destaque .mem-val { color: var(--blue-700); }
+#sefaz-difal-app .mem-row.total .mem-val { color: var(--blue-600); font-size: 0.9375rem; }
+
+/* Responsivo result */
+@media (max-width: 767px) {
+  #sefaz-difal-app .result-inst-value { font-size: 1.625rem; }
+  #sefaz-difal-app .result-summary-metrics { gap: 1rem; }
+  #sefaz-difal-app .result-codes-inline { display: none; }
+}
+
+/* Utilities */
+#sefaz-difal-app .hidden { display: none !important; }
+#sefaz-difal-app .mt-3 { margin-top: 0.75rem; }
+#sefaz-difal-app .mt-4 { margin-top: 1rem; }
+#sefaz-difal-app .mt-5 { margin-top: 1.25rem; }
+#sefaz-difal-app .mb-4 { margin-bottom: 1rem; }
+
+/* ============================================================
+   RESPONSIVE — WCAG + Mobile-first
+   ============================================================ */
+
+/* ── Tablet / mobile (≤ 767px) ── */
+@media (max-width: 767px) {
+
+  /* Wrapper */
+  #sefaz-difal-app { padding: 0.75rem 0.5rem 3rem; }
+  #sefaz-difal-app .app-wrapper { max-width: 100%; }
+
+  /* Header */
+  #sefaz-difal-app .app-header { gap: 0.5rem; margin-bottom: 0.375rem; }
+  #sefaz-difal-app .app-header-icon { width: 2.5rem; height: 2.5rem; border-radius: 0.625rem; }
+  #sefaz-difal-app .app-header h1 { font-size: 1.125rem; line-height: 1.3; }
+  #sefaz-difal-app .app-header-desc { font-size: 0.8125rem; margin-bottom: 1rem; }
+
+  /* Stepper */
+  #sefaz-difal-app .stepper-wrapper { padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
+  #sefaz-difal-app .step-text { display: none; }
+  #sefaz-difal-app .step-icon { width: 2.25rem; height: 2.25rem; border-radius: 0.625rem; }
+  #sefaz-difal-app .step-icon svg { width: 1rem; height: 1rem; }
+  #sefaz-difal-app .step-badge { width: 0.9375rem; height: 0.9375rem; font-size: 0.5rem; }
+  #sefaz-difal-app .step-line { width: 1.5rem; margin: 0 0.25rem; }
+
+  /* Panel card */
+  #sefaz-difal-app .panel-card { border-radius: 0.75rem; }
+  #sefaz-difal-app .panel-body { padding: 1.25rem 1rem 0.75rem; }
+
+  /* Panel header */
+  #sefaz-difal-app .panel-header { gap: 0.5rem; margin-bottom: 1.25rem; }
+  #sefaz-difal-app .panel-header-icon { width: 2.25rem; height: 2.25rem; border-radius: 0.625rem; }
+  #sefaz-difal-app .panel-header h2 { font-size: 1.125rem; }
+  #sefaz-difal-app .panel-header p { font-size: 0.8125rem; }
+
+  /* Fields */
+  #sefaz-difal-app .fields-row { grid-template-columns: 1fr; gap: 0.875rem; }
+  #sefaz-difal-app .toggle-cards-row { grid-template-columns: 1fr; }
+
+  /* Toggle group horizontal (benefícios) */
+  #sefaz-difal-app .toggle-group-h { flex-direction: column; gap: 0.5rem; }
+  #sefaz-difal-app .toggle-group-h .toggle-item { flex: 1 1 auto; }
+
+  /* Toggle card */
+  #sefaz-difal-app .toggle-card { padding: 1rem; }
+
+  /* Inputs */
+  #sefaz-difal-app .form-input,
+  #sefaz-difal-app .form-select { font-size: 1rem; padding: 0.75rem 0.875rem; }
+
+  /* FECEP card */
+  #sefaz-difal-app .fecep-card-ds { padding: 0.875rem 1rem; }
+
+  /* Values card */
+  #sefaz-difal-app .values-card { padding: 1rem; }
+
+  /* Nav bar */
+  #sefaz-difal-app .nav-bar { padding: 0.875rem 1rem; flex-wrap: wrap; gap: 0.5rem; }
+  #sefaz-difal-app .nav-left { flex: 1; }
+  #sefaz-difal-app .nav-right { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  #sefaz-difal-app .btn-next { flex: 1; justify-content: center; }
+  #sefaz-difal-app .btn-calc { flex: 1; justify-content: center; }
+  #sefaz-difal-app .btn-emitir { flex: 1; justify-content: center; }
+  #sefaz-difal-app .btn-print { flex: 0; }
+
+  /* Result summary */
+  #sefaz-difal-app .result-summary { padding: 1rem; }
+  #sefaz-difal-app .result-inst-value { font-size: 1.5rem; }
+  #sefaz-difal-app .result-summary-metrics { flex-direction: column; gap: 0.625rem; }
+  #sefaz-difal-app .result-codes-inline { display: none; }
+
+  /* Memória de cálculo */
+  #sefaz-difal-app .memoria-toggle-btn { padding: 0.75rem 1rem; }
+  #sefaz-difal-app .mem-secao-body { padding: 0 1rem 0.625rem; }
+  #sefaz-difal-app .mem-row.destaque { margin: 0.25rem -1rem; padding: 0.5rem 1rem; }
+  #sefaz-difal-app .mem-lbl { padding-right: 0.5rem; font-size: 0.75rem; }
+  #sefaz-difal-app .mem-val { font-size: 0.8125rem; }
+
+  /* Emission link legado */
+  #sefaz-difal-app .emission-link { width: 100%; justify-content: center; }
+}
+
+/* ── Small mobile (≤ 480px) ── */
+@media (max-width: 480px) {
+  #sefaz-difal-app { padding: 0.5rem 0.375rem 2.5rem; }
+  #sefaz-difal-app .app-header h1 { font-size: 1rem; }
+  #sefaz-difal-app .stepper-wrapper { padding: 0.5rem 0.75rem; }
+  #sefaz-difal-app .step-line { width: 1rem; margin: 0 0.125rem; }
+  #sefaz-difal-app .step-icon { width: 2rem; height: 2rem; }
+  #sefaz-difal-app .panel-body { padding: 1rem 0.875rem 0.75rem; }
+  #sefaz-difal-app .panel-header h2 { font-size: 1rem; }
+  #sefaz-difal-app .toggle-btn { padding: 0.625rem 0.75rem; font-size: 0.8125rem; }
+  #sefaz-difal-app .result-inst-value { font-size: 1.375rem; }
+  #sefaz-difal-app .nav-bar { padding: 0.75rem; }
+  #sefaz-difal-app .btn-back,
+  #sefaz-difal-app .btn-clear,
+  #sefaz-difal-app .btn-next,
+  #sefaz-difal-app .btn-calc { font-size: 0.8125rem; padding: 0.625rem 0.875rem; }
+}
+
+/* ── Large tablet / desktop (≥ 768px) ── */
+@media (min-width: 768px) and (max-width: 1024px) {
+  #sefaz-difal-app { padding: 1.5rem 1rem 3rem; }
+  #sefaz-difal-app .app-wrapper { max-width: 720px; }
+}
+/* ============================================================
+   ACESSIBILIDADE — WCAG 2.1 AA — Ferramenta Institucional
+   ============================================================ */
+
+/* Skip link */
+#sefaz-difal-app .skip-link {
+  position: absolute; top: -100%; left: 1rem; z-index: 9999;
+  background: var(--primary-navy); color: var(--white);
+  padding: 0.75rem 1.5rem; border-radius: 0 0 0.5rem 0.5rem;
+  font-size: 0.875rem; font-weight: 600; text-decoration: none;
+  transition: top 150ms;
+}
+#sefaz-difal-app .skip-link:focus { top: 0; }
+
+/* Screen-reader only utility */
+#sefaz-difal-app .sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ── Foco visível robusto (todos os interativos) ── */
+#sefaz-difal-app *:focus-visible {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+/* Inputs já têm border, usa ring interno */
+#sefaz-difal-app .form-input:focus-visible,
+#sefaz-difal-app .form-select:focus-visible {
+  outline: none;
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 3px rgba(69,120,176,0.35);
+}
+/* Botões de navegação */
+#sefaz-difal-app .btn-back:focus-visible,
+#sefaz-difal-app .btn-clear:focus-visible,
+#sefaz-difal-app .btn-next:focus-visible,
+#sefaz-difal-app .btn-calc:focus-visible {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 2px;
+}
+/* Toggle buttons */
+#sefaz-difal-app .toggle-item input:focus-visible + .toggle-btn {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 2px;
+}
+/* FECEP checkbox */
+#sefaz-difal-app .fecep-card-ds:focus-within {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 2px;
+}
+/* Emission link */
+#sefaz-difal-app .emission-link:focus-visible {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 3px;
+}
+
+/* ── Contraste melhorado ── */
+/* Textos auxiliares — gray-500 pode falhar em fundos claros */
+#sefaz-difal-app .field-helper { color: var(--gray-600); }
+#sefaz-difal-app .app-header-desc { color: var(--gray-700); }
+#sefaz-difal-app .step-sublabel { color: var(--gray-600); }
+/* Asterisco de campo obrigatório mais legível */
+#sefaz-difal-app .field-label .req {
+  color: #9b4040;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-left: 0.125rem;
+}
+/* Legenda para grupos de campo */
+#sefaz-difal-app fieldset {
+  border: none; padding: 0; margin: 0;
+}
+#sefaz-difal-app legend {
+  display: flex; align-items: center; gap: 0.375rem;
+  font-size: 0.875rem; font-weight: 600; color: var(--gray-900);
+  margin-bottom: 0.75rem; padding: 0; float: left; width: 100%;
+}
+#sefaz-difal-app legend + * { clear: both; }
+
+/* ── Alvos de toque mínimos (44 × 44 px) ── */
+#sefaz-difal-app .toggle-btn { min-height: 2.75rem; min-width: 2.75rem; }
+#sefaz-difal-app .btn-back,
+#sefaz-difal-app .btn-clear,
+#sefaz-difal-app .btn-next { min-height: 2.75rem; }
+#sefaz-difal-app .btn-calc { min-height: 2.5rem; }
+
+/* ── Animações — respeitar preferência do usuário ── */
+@media (prefers-reduced-motion: reduce) {
+  #sefaz-difal-app *, #sefaz-difal-app *::before, #sefaz-difal-app *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Alto contraste (Windows High Contrast / forced-colors) ── */
+@media (forced-colors: active) {
+  #sefaz-difal-app .form-input,
+  #sefaz-difal-app .form-select,
+  #sefaz-difal-app .toggle-btn,
+  #sefaz-difal-app .btn-back,
+  #sefaz-difal-app .btn-clear,
+  #sefaz-difal-app .btn-next,
+  #sefaz-difal-app .btn-calc {
+    forced-color-adjust: none;
+    border: 2px solid ButtonText;
+  }
+  #sefaz-difal-app *:focus-visible { outline: 3px solid Highlight; }
+}
+
+/* Headings recebem foco via JS (gerenciamento de foco), não devem exibir outline */
+#sefaz-difal-app h1:focus, #sefaz-difal-app h2:focus {
+  outline: none;
+}
+
+/* Btn Imprimir */
+#sefaz-difal-app .btn-print {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  background: var(--white); color: var(--gray-700);
+  border: 2px solid var(--gray-300); border-radius: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font); font-size: 0.875rem; font-weight: 600;
+  cursor: pointer; box-shadow: var(--shadow-sm);
+  transition: all 150ms;
+}
+#sefaz-difal-app .btn-print:hover { background: var(--gray-50); border-color: var(--gray-400); box-shadow: var(--shadow-md); }
+#sefaz-difal-app .btn-print svg { width: 1rem; height: 1rem; }
+
+@media print {
+  /* Oculta tudo exceto o resultado */
+  #sefaz-difal-app .stepper-wrapper,
+  #sefaz-difal-app .nav-bar,
+  #sefaz-difal-app .skip-link,
+  #sefaz-difal-app .app-header-desc,
+  #sefaz-difal-app #panel1,
+  #sefaz-difal-app #panel2,
+  #sefaz-difal-app #panel3,
+  #sefaz-difal-app .btn-emitir,
+  #sefaz-difal-app .btn-print,
+  #sefaz-difal-app .btn-back,
+  #sefaz-difal-app #modeSelector,
+  #sefaz-difal-app #wrapperNao .panel-header { display: none !important; }
+  /* Para NC: mostra apenas results */
+  #sefaz-difal-app #nc-results { display: block !important; }
+  /* Para Contrib: mostra panel4 com inline-result */
+  #sefaz-difal-app #panel4 { display: block !important; }
+  #sefaz-difal-app #panel4 .panel-body > *:not(#inline-result):not(.panel-header) { display: none !important; }
+  /* Condensed print: reduce padding and font sizes */
+  #sefaz-difal-app .panel-body { padding: 0.75rem !important; }
+  #sefaz-difal-app .panel-card { box-shadow: none !important; border: none !important; }
+  #sefaz-difal-app .result-mcard { padding: 0.5rem 0.75rem !important; }
+  #sefaz-difal-app .result-mcard-value { font-size: 1rem !important; }
+  #sefaz-difal-app .result-header-row { margin-bottom: 0.5rem !important; }
+  #sefaz-difal-app .mem-row { font-size: 0.75rem !important; padding: 0.1rem 0 !important; }
+  #sefaz-difal-app .mem-secao-btn { padding: 0.375rem 0.75rem !important; }
+  #sefaz-difal-app .memoria-toggle-btn { padding: 0.5rem 0.75rem !important; }
+  #sefaz-difal-app * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Reset de fundo e sombras */
+  body, #sefaz-difal-app { background: white !important; padding: 0 !important; }
+  #sefaz-difal-app .panel-card { box-shadow: none !important; backdrop-filter: none !important; border: none !important; }
+  #sefaz-difal-app .result-card-inst,
+  #sefaz-difal-app .result-card-zero { box-shadow: none !important; border: 1px solid #ccc !important; }
+
+  /* Cabeçalho navy: força a impressão da cor de fundo */
+  #sefaz-difal-app .result-inst-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Garante que a memória de cálculo e todas as seções apareçam */
+  #sefaz-difal-app .memoria-calculo { display: block !important; }
+  #sefaz-difal-app .memoria-body,
+  #sefaz-difal-app .mem-secao-body { display: block !important; }
+
+  /* Cabeçalho da app sempre visível na impressão */
+  #sefaz-difal-app .app-header { display: flex !important; margin-bottom: 1rem; }
+
+  /* Evita quebras de página no meio de blocos */
+  #sefaz-difal-app .result-card-inst,
+  #sefaz-difal-app .memoria-secao { page-break-inside: avoid; break-inside: avoid; }
+
+  /* Rodapé com URL de referência */
+  #sefaz-difal-app .results-section::after {
+    content: "Emissão de DAR: https://www.sefaz.mt.gov.br/arrecadacao/darlivre/menudarnovo?tipoTributo=28&tipoContribuinte=2&pagn=contribuinte";
+    display: block; margin-top: 1.5rem;
+    font-size: 0.75rem; color: #666; border-top: 1px solid #ccc; padding-top: 0.5rem;
+  }
+}
+</style>
+</head>
+<body>
+<div id="sefaz-difal-app">
+<a href="#conteudo-principal" class="skip-link">Ir para o conteúdo principal</a>
+<div class="app-wrapper" role="main" id="conteudo-principal">
+
+  <!-- HEADER -->
+  <header class="app-header" aria-label="Cabeçalho do simulador">
+    <div class="app-header-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><rect x="7" y="5" width="10" height="4" rx="1"/><circle cx="8.5" cy="13" r="1"/><circle cx="12" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/><circle cx="8.5" cy="17" r="1"/><circle cx="12" cy="17" r="1"/><circle cx="15.5" cy="17" r="1"/></svg></div>
+    <div><h1 id="app-main-title">Simulador do ICMS DIFAL</h1>
+    <p class="app-header-desc" id="app-main-desc">Cálculo do Diferencial de Alíquota (DIFAL) do ICMS</p>
+    <span style="display:inline-block;background:#3241b1;color:#ffffff;font-size:0.6875rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:0.2rem 0.625rem;border-radius:9999px;margin-top:0.375rem;">por perfil do destinatário</span></div>
+  </header>
+
+  <!-- SELETOR DE MODO -->
+  <div class="panel-card" id="modeSelector" style="margin-bottom:1.5rem;">
+    <div class="panel-body" style="padding-bottom:1.75rem;">
+      <div class="panel-header" style="margin-bottom:1.25rem;">
+        <div class="panel-header-icon purple" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div><h2 style="font-size:1.125rem;font-weight:400;">Para quem é destinada a mercadoria?</h2><p>A forma de calcular o DIFAL muda conforme o perfil do destinatário em Mato Grosso.</p></div>
+      </div>
+      <div class="toggle-cards-row">
+        <div class="mode-card active" id="modeCardContrib" role="button" tabindex="0"
+             onclick="selecionarModo('contrib')"
+             onkeydown="if(event.key==='Enter'||event.key===' ')selecionarModo('contrib')"
+             aria-pressed="true" style="cursor:pointer;">
+          <div class="mode-card-text">
+            <span class="mode-card-title">Contribuinte do ICMS</span>
+            <span class="mode-card-desc">Destinatário com Inscrição Estadual em Mato Grosso, em operação destinada a uso, consumo ou ativo imobilizado.</span>
+          </div>
+        </div>
+        <div class="mode-card" id="modeCardNao" role="button" tabindex="0"
+             onclick="selecionarModo('nao')"
+             onkeydown="if(event.key==='Enter'||event.key===' ')selecionarModo('nao')"
+             aria-pressed="false" style="cursor:pointer;">
+          <div class="mode-card-text">
+            <span class="mode-card-title">Não Contribuinte do ICMS</span>
+            <span class="mode-card-desc">Este simulador destina-se à empresa vendedora (remetente) localizada em outra Unidade da Federação que remete mercadoria a destinatário domiciliado no Mato Grosso sem Inscrição Estadual — consumidor final, pessoa física ou jurídica, não contribuinte do ICMS.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================== PAINEL NÃO CONTRIBUINTE ===================== -->
+  <div id="wrapperNao" style="display:none;">
+  <div class="panel-card">
+    <div class="panel-body">
+      <div class="panel-header">
+        <div class="panel-header-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7"/></svg></div>
+        <div><h2 id="nc-heading" tabindex="-1">DIFAL — Não Contribuinte</h2><p>Use esta calculadora para apurar os valores do DIFAL a serem destacados e informados na Nota Fiscal antes da saída da mercadoria.</p></div>
+      </div>
+
+      <!-- Importada? -->
+      <div style="margin-bottom:1rem;">
+        <fieldset style="border:none;padding:0;margin:0;">
+          <legend style="font-weight:400;font-size:0.9375rem;color:#111827;margin-bottom:.625rem;">Mercadoria de origem importada?</legend>
+          <div class="toggle-group">
+            <div class="toggle-item"><input type="radio" id="nc-importadaNao" name="nc-importada" checked onchange="ncToggleImportada()"><label class="toggle-btn act-purple" for="nc-importadaNao">Não</label></div>
+            <div class="toggle-item"><input type="radio" id="nc-importadaSim" name="nc-importada" onchange="ncToggleImportada()"><label class="toggle-btn act-purple" for="nc-importadaSim">Sim</label></div>
+          </div>
+          <span class="sr-only">Alíquota interestadual de 4% para mercadorias importadas</span>
+        </fieldset>
+      </div>
+
+      <!-- UF Origem (oculto quando importada) -->
+      <div class="field-block mb-4" id="nc-div-estado">
+        <label for="nc-estado" style="font-size:0.9375rem;color:#111827;font-weight:400;display:block;margin-bottom:.375rem;">UF de Origem<span class="req" aria-hidden="true" style="margin-left:2px;">*</span></label>
+        <select id="nc-estado" class="form-select" onchange="ncAtualizarAliquotas()">
+          <option value="" selected disabled>Selecione o Estado</option>
+          <option value="12">Acre</option><option value="12">Alagoas</option><option value="12">Amapá</option><option value="12">Amazonas</option><option value="12">Bahia</option><option value="12">Ceará</option><option value="12">Distrito Federal</option><option value="12">Espírito Santo</option><option value="12">Goiás</option><option value="12">Maranhão</option><option value="12">Mato Grosso do Sul</option><option value="7">Minas Gerais</option><option value="12">Pará</option><option value="12">Paraíba</option><option value="7">Paraná</option><option value="12">Pernambuco</option><option value="12">Piauí</option><option value="7">Rio de Janeiro</option><option value="12">Rio Grande do Norte</option><option value="7">Rio Grande do Sul</option><option value="12">Rondônia</option><option value="12">Roraima</option><option value="7">Santa Catarina</option><option value="7">São Paulo</option><option value="12">Sergipe</option><option value="12">Tocantins</option>
+        </select>
+        <div class="field-helper" id="nc-alq-hint" style="display:none;">Alíquota interestadual: <strong id="nc-alq-val"></strong></div>
+      </div>
+
+      <!-- Benefício fiscal -->
+      <div class="field-block mb-4">
+        <fieldset>
+          <legend style="font-size:0.9375rem;color:#111827;font-weight:400;margin-bottom:.625rem;">Previsão de benefício fiscal na apuração do DIFAL?<span class="req" aria-hidden="true" style="margin-left:2px;">*</span></legend>
+          <div class="toggle-group-h" id="nc-beneficios">
+            <div class="toggle-item"><input type="radio" id="nc-beneficioNao" name="nc-beneficios" checked onchange="ncDefinirBeneficio()"><label class="toggle-btn act-purple" for="nc-beneficioNao">Não</label></div>
+            <div class="toggle-item"><input type="radio" id="nc-convenio" name="nc-beneficios" onchange="ncDefinirBeneficio()"><label class="toggle-btn act-purple" for="nc-convenio">Convênio ICMS 52/91</label></div>
+            <div class="toggle-item"><input type="radio" id="nc-reducaoBase" name="nc-beneficios" onchange="ncDefinirBeneficio()"><label class="toggle-btn act-purple" for="nc-reducaoBase">Anexo V do RICMS-MT</label></div>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- Tipo Conv. 52/91 -->
+      <div id="nc-divTipo" class="hidden mb-4">
+        <div class="toggle-card" style="max-width:400px; border-color:#E5E7EB !important; background:#ffffff;">
+          <fieldset>
+            <legend class="field-label" style="cursor:default;">Tipo da mercadoria (Conv. 52/91)<span class="req" aria-hidden="true">*</span></legend>
+            <div class="toggle-group">
+              <div class="toggle-item"><input type="radio" id="nc-agricola" name="nc-tipoProd"><label class="toggle-btn act-purple" for="nc-agricola">Agrícola (4,1%)</label></div>
+              <div class="toggle-item"><input type="radio" id="nc-industrial" name="nc-tipoProd"><label class="toggle-btn act-purple" for="nc-industrial">Industrial (5,14%)</label></div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <!-- Select Artigo Anexo V -->
+      <div id="nc-divReducaoSelect" class="hidden mb-4">
+        <div class="field-label" style="margin-bottom:.5rem;"><label for="nc-reducaoSelect">Artigo do Anexo V do RICMS-MT</label><span class="req" aria-hidden="true">*</span></div>
+        <select class="form-select" id="nc-reducaoSelect" style="max-width:420px;" onchange="ncAtualizarReducaoSelect();ncLimparResultado();">
+          <option value="1" selected disabled>Selecione o artigo</option>
+          <option value="0.4117">Art. 1°, inciso I</option>
+          <option value="0.5833">Art. 1°, inciso II</option>
+          <option value="0.5">Art. 4°</option>
+          <option value="0.4">Art. 15</option>
+          <option value="0.7059">Art. 20</option>
+          <option value="0.4118" data-fungefaz="true">Art. 27-A</option>
+          <option value="0.4889">Art. 34</option>
+        </select>
+        <div class="field-helper" id="nc-reducaoHint" style="display:none;"></div>
+      </div><!-- /nc-divReducaoSelect -->
+        <div id="nc-fungefaz-info" class="hidden" style="margin-top:.75rem;">
+          <div class="toggle-card" style="background:#eaeaea;border-color:#b8b8b8;padding:1rem 1.25rem;max-width:480px;">
+            <div style="display:flex;align-items:flex-start;gap:.75rem;">
+              <div>
+                <div style="font-size:.82rem;font-weight:700;color:#2535a0;margin-bottom:.375rem;">Art. 27-A — FUNGEFAZ
+                  <button type="button" class="tooltip-btn" onclick="toggleTooltip('tt-nc-fungefaz')" aria-expanded="false" aria-controls="tt-nc-fungefaz" aria-label="Sobre o FUNGEFAZ" style="margin-left:.375rem;">ⓘ</button>
+                </div>
+                <div style="font-size:.8rem;color:#374151;line-height:1.55;">A aplicação da Redução da Base de Cálculo prevista no art. 27-A implica recolhimento adicional ao FUNGEFAZ (Fundo de Gestão Fazendária), por meio de DAR específico, distinto daquele utilizado para o DIFAL. O remetente localizado em outra unidade da Federação é o responsável pelo recolhimento.<br><strong>Código de receita: 9726</strong><br><span style="font-size:.75rem;color:#6B7280;">Fundamentação legal: RICMS-MT, Anexo V, art. 27-A</span></div>
+              </div>
+            </div>
+          </div>
+      </div>
+
+      <!-- Valores -->
+      <div class="values-card mb-4">
+        <div class="values-card-title">Valores da operação</div>
+        <div class="fields-row mb-4">
+          <div class="field-block">
+            <label for="nc-vOper" style="font-size:0.9375rem;color:#111827;font-weight:400;display:block;margin-bottom:.375rem;">Valor da mercadoria ou bem sem ICMS<span class="req" aria-hidden="true" style="margin-left:2px;">*</span></label>
+            <div class="input-currency"><span class="prefix" aria-hidden="true">R$</span><input type="number" id="nc-vOper" class="form-input" value="0.00" min="0" step="0.01" placeholder="0,00"></div>
+          </div>
+          <div class="field-block">
+            <label for="nc-frete" style="font-size:0.9375rem;color:#111827;font-weight:400;display:block;margin-bottom:.375rem;">Outros valores que compõem a base de cálculo
+              <button type="button" class="tooltip-btn" onclick="toggleTooltip('tt-nc-bc')" aria-expanded="false" aria-controls="tt-nc-bc" aria-label="Ajuda">ⓘ</button>
+            </label>
+            <div class="input-currency tooltip-anchor">
+              <span class="prefix" aria-hidden="true">R$</span><input type="number" id="nc-frete" class="form-input" value="0.00" min="0" step="0.01" placeholder="0,00">
+              <div class="tooltip-popover" id="tt-nc-bc" role="tooltip">
+                <div class="tooltip-popover-header">
+                  <div class="tooltip-popover-title">Outros valores — composição da BC</div>
+                  <button type="button" class="tooltip-close-btn" onclick="toggleTooltip('tt-nc-bc')" aria-label="Fechar">✕</button>
+                </div>
+                <div class="tooltip-popover-body">
+                  <p>Informe o total dos demais encargos cobrados do destinatário que compõem o V_oper, conforme art. 13, §1°, II da LC 87/96 e art. 72, §5°-B do RICMS-MT:</p>
+                  <ul class="tooltip-list">
+                    <li><strong>Frete</strong> destacado na NF-e (CIF ou FOB lançado na nota)</li>
+                    <li><strong>Seguro</strong> de transporte ou da mercadoria</li>
+                    <li><strong>IPI</strong> — integra a BC do DIFAL na modalidade consumidor final</li>
+                    <li><strong>Outras despesas</strong> acessórias transferidas ao destinatário</li>
+                  </ul>
+                  <p><em>Obs.: não informar frete FOB com CT-e em nome do destinatário — gera DIFAL de transporte autônomo (art. 3°, XIV-A RICMS-MT).</em></p>
+                  <div class="tooltip-law"><strong>Base:</strong> LC 87/96, art. 13, §1°, II · RICMS-MT, art. 72, IX-A e §5°-B</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="field-block">
+          <label for="nc-alqInterna" style="font-size:0.9375rem;color:#111827;font-weight:400;display:block;margin-bottom:.375rem;">Alíquota Interna (MT)<span class="req" aria-hidden="true" style="margin-left:2px;">*</span></label>
+          <select id="nc-alqInterna" class="form-select" style="max-width:280px;">
+            <option value="" disabled>Selecione a alíquota</option>
+            <option value="12">12%</option>
+            <option value="17" selected>17%</option>
+            <option value="18">18%</option>
+            <option value="25">25%</option>
+            <option value="35">35%</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- FECEP -->
+      <label class="fecep-card-ds tooltip-anchor" for="nc-fecepCheckbox" id="nc-divFecep" style="position:relative;overflow:visible;">
+        <input type="checkbox" id="nc-fecepCheckbox" name="nc-fecep" onchange="ncDefinirFecep()">
+        <div>
+          <div class="fecep-text-title">
+            Há incidência do adicional destinado ao FECEP?
+            <button type="button" class="tooltip-btn" onclick="event.preventDefault();toggleTooltip('tt-nc-fecep')" aria-expanded="false" aria-controls="tt-nc-fecep" aria-label="Hipóteses FECEP" style="margin-left:.5rem;">ⓘ</button>
+          </div>
+          <div class="fecep-text-desc">FECEP: adicional de 2% sobre a alíquota interna do ICMS, cobrado apenas em operações com produtos supérfluos (fumo, bebidas alcoólicas, armas, etc.). Clique no ícone para ver a lista completa. Base: CF/88, art. 82, §1° ADCT · RICMS-MT, art. 72, §5°-C</div>
+        </div>
+        <!-- FECEP tooltip -->
+        <div class="tooltip-popover" id="tt-nc-fecep" role="tooltip" style="left:auto;right:0;top:calc(100% + .5rem);">
+          <div class="tooltip-popover-header">
+            <div class="tooltip-popover-title">FECEP — Hipóteses de incidência</div>
+            <button type="button" class="tooltip-close-btn" onclick="event.preventDefault();toggleTooltip('tt-nc-fecep')" aria-label="Fechar">✕</button>
+          </div>
+          <div class="tooltip-popover-body">
+            <p>O FECEP — Fundo Estadual de Combate e Erradicação da Pobreza — é financiado por um adicional de 2% sobre a alíquota interna do ICMS, autorizado pelo art. 82, §1° do ADCT da CF/88 e regulamentado no RICMS-MT. O adicional incide apenas nas operações com os seguintes produtos. Se a mercadoria não se enquadrar em nenhuma dessas categorias, mantenha a opção <strong>Não</strong> selecionada.</p>
+            <div class="tooltip-section-label">Produtos sujeitos ao FECEP em MT</div>
+            <table style="width:100%;border-collapse:collapse;font-size:0.8125rem;margin-top:0.625rem;">
+  <thead><tr style="background:#f3f4f6;">
+    <th style="text-align:left;padding:0.375rem 0.5rem;border:1px solid #E5E7EB;font-weight:700;">Produto</th>
+    <th style="text-align:left;padding:0.375rem 0.5rem;border:1px solid #E5E7EB;font-weight:700;">NCM</th>
+    <th style="text-align:left;padding:0.375rem 0.5rem;border:1px solid #E5E7EB;font-weight:700;">Observação</th>
+  </tr></thead>
+  <tbody>
+    <tr><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Fumo e derivados do tabaco</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">2401–2403</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr style="background:#fafafa;"><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Bebidas alcoólicas</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">2203–2208</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Exceto cerveja, chope e aguardente de cana/melaço</td></tr>
+    <tr><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Armas e munições</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">9301–9307</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr style="background:#fafafa;"><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Fogos de artifício</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">3604</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Embarcações esportivas e de recreação</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">8903</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr style="background:#fafafa;"><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Aeronaves de uso particular (jatos e aviões)</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">8802.11–8802.40</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Joias, semijoias e pedras preciosas</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">7101–7116</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr style="background:#fafafa;"><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Perfumes e cosméticos de luxo</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">3303–3307</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr style="background:#fafafa;"><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Joias, semijoias e pedras preciosas</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">7101–7116</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Perfumes e cosméticos de luxo</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">3303–3307</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr style="background:#fafafa;"><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Energia elétrica</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">2716</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Apenas acima de 300 kWh/mês</td></tr>
+  </tbody>
+</table>
+            <div class="tooltip-law"><strong>Base:</strong> CF/88, art. 82, §1° ADCT · RICMS-MT, art. 72, §5°-C · NT 001/2024, item 2.7</div>
+          </div>
+        </div>
+      </label>
+
+    <!-- /panel-body -->
+
+    <!-- NAV BAR NC -->
+    <div class="nav-bar">
+      <div class="nav-left"><button type="button" class="btn-back" onclick="ncLimpar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1rem;height:1rem;"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>Limpar</button></div>
+      <div class="nav-right"><button type="button" class="btn-calc" onclick="ncCalcular()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:.875rem;height:.875rem;"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>Calcular ICMS DIFAL</button></div>
+    </div>
+
+    <!-- RESULTADO NC -->
+    <div id="nc-results" class="results-section hidden" aria-live="polite">
+      <div id="nc-resultBase"></div>
+      <div id="nc-result-cards" class="result-cards-row" style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.75rem;"></div>
+      <div id="nc-memoria" style="margin-top:1.5rem;"></div>
+      <div style="margin-top:1rem;padding:0 0 .5rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;">
+        <a href="https://www.sefaz.mt.gov.br/arrecadacao/darlivre/menudarnovo?tipoTributo=28&tipoContribuinte=2&pagn=contribuinte" target="_blank" rel="noopener noreferrer" class="btn-emitir" id="nc-btnEmitir" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1rem;height:1rem;"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>Emitir DAR
+        </a>
+        <button type="button" class="btn-print" id="nc-btnPrint" onclick="imprimirResultadoNC()" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1rem;height:1rem;"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg> Imprimir
+        </button>
+        <button type="button" class="btn-back" id="nc-btnNova" onclick="ncNovaSimulacao()" style="display:none;">← Nova Simulação</button>
+      </div>
+    </div>
+
+  </div><!-- /panel-card NC -->
+  </div><!-- /wrapperNao -->
+
+  <!-- WIZARD CONTRIBUINTE -->
+  <div id="wrapperContrib" style="display:none;">
+
+  <!-- STEPPER -->
+  <nav class="stepper-wrapper" aria-label="Progresso do formulário">
+    <ol class="stepper" role="list">
+      <li class="step active" id="stepInd1" aria-current="step" aria-label="Passo 1 de 4: Identificação da Operação — ativo" role="listitem">
+        <div class="step-icon-wrap">
+          <div class="step-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+          <div class="step-badge" aria-hidden="true">1</div>
+        </div>
+        <div class="step-text"><div class="step-label">Origem</div><div class="step-sublabel">Estados</div></div></li>
+      <div class="step-line" id="line1" aria-hidden="true"></div>
+      <li class="step" id="stepInd2" aria-label="Passo 2 de 4: Valores e Tributação — pendente" role="listitem">
+        <div class="step-icon-wrap">
+          <div class="step-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <div class="step-badge" aria-hidden="true">2</div>
+        </div>
+        <div class="step-text"><div class="step-label">Valores</div><div class="step-sublabel">Mercadoria</div></div></li>
+      <div class="step-line" id="line2"></div>
+      <li class="step" id="stepInd3" aria-label="Passo 3 de 4: Benefícios Fiscais — pendente" role="listitem">
+        <div class="step-icon-wrap">
+          <div class="step-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg></div>
+          <div class="step-badge">3</div>
+        </div>
+        <div class="step-text"><div class="step-label">Benefícios</div><div class="step-sublabel">Fiscais</div></div></li>
+      <div class="step-line" id="line3"></div>
+      <li class="step" id="stepInd4" aria-label="Passo 4 de 4: Despesas Adicionais — pendente" role="listitem">
+        <div class="step-icon-wrap">
+          <div class="step-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+          <div class="step-badge">4</div>
+        </div>
+        <div class="step-text"><div class="step-label">Despesas</div><div class="step-sublabel">Adicionais</div></div></li>
+    </ol>
+  </nav>
+  <div class="panel-card">
+
+    <!-- =================== STEP 1: Origem =================== -->
+    <div class="step-panel active" id="panel1">
+      <div class="panel-body">
+        <div class="panel-header">
+          <div class="panel-header-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+          <div><h2 id="panel1-heading" tabindex="-1">Identificação da Operação</h2><p>Informe os dados da operação interestadual</p></div>
+        </div>
+        <div class="field-block mb-4">
+          <div class="field-label"><label for="estado">UF de Origem</label><span class="req" aria-hidden="true">*</span><span class="sr-only">(obrigatório)</span></div>
+          <select id="estado" class="form-select" required aria-required="true" onchange="atualizarAliquotas()">
+            <option value="" selected disabled>Selecione o Estado</option>
+            <option value="12">Acre</option><option value="12">Alagoas</option><option value="12">Amapá</option><option value="12">Amazonas</option><option value="12">Bahia</option><option value="12">Ceará</option><option value="12">Distrito Federal</option><option value="12">Espírito Santo</option><option value="12">Goiás</option><option value="12">Maranhão</option><option value="12">Mato Grosso do Sul</option><option value="7">Minas Gerais</option><option value="12">Pará</option><option value="12">Paraíba</option><option value="7">Paraná</option><option value="12">Pernambuco</option><option value="12">Piauí</option><option value="7">Rio de Janeiro</option><option value="12">Rio Grande do Norte</option><option value="7">Rio Grande do Sul</option><option value="12">Rondônia</option><option value="12">Roraima</option><option value="7">Santa Catarina</option><option value="7">São Paulo</option><option value="12">Sergipe</option><option value="12">Tocantins</option>
+          </select>
+        </div>
+        <div class="toggle-cards-row">
+          <div class="toggle-card" id="cardImportada" style="display:flex; flex-direction:column;">
+            <fieldset style="display:flex; flex-direction:column; flex:1; border:none; padding:0; margin:0;">
+              <legend style="font-weight:400">Mercadoria de origem importada?</legend>
+              <div class="toggle-group" style="margin-top:auto;">
+                <div class="toggle-item"><input type="radio" id="importadaNao" name="importada" checked aria-describedby="importada-hint"><label class="toggle-btn act-blue" for="importadaNao">Não</label></div>
+                <div class="toggle-item"><input type="radio" id="importadaSim" name="importada" aria-describedby="importada-hint"><label class="toggle-btn act-blue" for="importadaSim">Sim</label></div>
+              </div>
+              <span id="importada-hint" class="sr-only">Alíquota interestadual de 4% para mercadorias importadas</span>
+            </fieldset>
+          </div>
+          <div class="toggle-card" style="display:flex; flex-direction:column;" id="cardSimplesMerc">
+            <fieldset style="display:flex; flex-direction:column; flex:1; border:none; padding:0; margin:0;">
+              <legend style="font-weight:400"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></span>A empresa vendedora está enquadrada no Simples Nacional?</legend>
+              <div class="toggle-group" style="margin-top:auto;">
+                <div class="toggle-item"><input type="radio" id="simplesNaoMercadoria" name="simplesMercadoria" checked onchange="definirSimples()"><label class="toggle-btn act-green" for="simplesNaoMercadoria">Não</label></div>
+                <div class="toggle-item"><input type="radio" id="simplesSimMercadoria" name="simplesMercadoria" onchange="definirSimples()"><label class="toggle-btn act-green" for="simplesSimMercadoria">Sim</label></div>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-left"><button type="button" class="btn-back" disabled aria-disabled="true">Voltar</button></div>
+        <div class="nav-right">
+          <button type="button" class="btn-clear" onclick="limparTudo()" aria-label="Limpar todos os campos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>Limpar</button>
+          <button type="button" class="btn-next" onclick="avancar()" aria-label="Avançar para o próximo passo">Avançar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== STEP 2: Valores =================== -->
+    <div class="step-panel" id="panel2" style="display:none;">
+      <div class="panel-body">
+        <div class="panel-header">
+          <div class="panel-header-icon green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <div><h2 id="panel2-heading" tabindex="-1">Valores e Tributação</h2><p>Informe os valores da operação e a alíquota aplicável</p></div>
+        </div>
+        <div class="fields-row mb-4">
+          <div class="field-block">
+            <label class="field-label tooltip-anchor" for="vOper" style="position:relative;">Preço total da mercadoria (conforme a Nota Fiscal)<span class="req" aria-hidden="true">*</span><span class="sr-only">(obrigatório, em reais)</span>
+              <button type="button" class="tooltip-btn" onclick="toggleTooltip('tt-voper')" aria-expanded="false" aria-controls="tt-voper" aria-label="Ajuda sobre o campo Preço">ⓘ</button>
+            </label>
+            <div class="tooltip-popover tooltip-anchor" id="tt-voper" role="tooltip" style="position:absolute;top:calc(100% + .5rem);left:0;z-index:9999;">
+              <div class="tooltip-popover-header">
+                <div class="tooltip-popover-title">Preço final da Mercadoria</div>
+                <button type="button" class="tooltip-close-btn" onclick="toggleTooltip('tt-voper')" aria-label="Fechar">✕</button>
+              </div>
+              <div class="tooltip-popover-body">
+                <p><strong>Valor da Mercadoria</strong> —<br>Informe o valor da mercadoria constante na Nota Fiscal já deduzido o desconto incondicional (campo <code>vDesc</code> da NF-e). O desconto incondicional — aquele concedido sem condição ao adquirente — não integra a base de cálculo do ICMS, conforme entendimento consolidado.</p>
+                <div class="tooltip-law"><strong>Base legal:</strong> RICMS-MT, art. 96, §1°-A · LC 87/96, art. 13, I</div>
+              </div>
+            </div>
+            <div class="input-currency"><span class="prefix" aria-hidden="true">R$</span><input type="number" id="vOper" class="form-input" min="0" step="0.01" placeholder="0,00" aria-required="true"></div>
+          </div>
+          <div class="field-block">
+            <label class="field-label" for="icmsdigitadomercadoria">ICMS pago ao Estado de origem (conforme a Nota Fiscal)<span class="sr-only">(em reais, opcional)</span></label>
+            <div class="input-currency"><span class="prefix" aria-hidden="true">R$</span><input type="number" id="icmsdigitadomercadoria" class="form-input" value="0.00" min="0" step="0.01" placeholder="0,00" aria-describedby="icms-origem-hint"></div>
+          </div>
+        </div>
+        <div class="field-block mb-4">
+          <div class="field-label"><label for="alqInterna">Alíquota Interna (MT)</label><span class="req" aria-hidden="true">*</span><span class="sr-only">(obrigatório)</span></div>
+          <select id="alqInterna" class="form-select" aria-required="true">
+            <option value="" disabled>Selecione a Alíquota</option>
+            <option value="12">12%</option><option value="17" selected>17%</option><option value="18">18%</option><option value="25">25%</option><option value="35">35%</option>
+          </select>
+        </div>
+        <label class="fecep-card-ds tooltip-anchor" for="fecepCheckbox" id="divFecep">
+          <input type="checkbox" id="fecepCheckbox" name="fecep" onchange="definirFecep()">
+          <div style="flex:1;">
+            <div class="fecep-text-title">
+              Há incidência do adicional destinado ao FECEP?
+              <button type="button" class="tooltip-btn" onclick="event.preventDefault();toggleTooltip('tt-fecep-contrib')" aria-expanded="false" aria-controls="tt-fecep-contrib" aria-label="Hipóteses FECEP" style="margin-left:.5rem;">ⓘ</button>
+            </div>
+            <div class="fecep-text-desc">FECEP: adicional de 2% sobre a alíquota interna do ICMS, cobrado apenas em operações com produtos supérfluos (fumo, bebidas alcoólicas, armas, etc.). Clique no ícone para ver a lista completa. Base: CF/88, art. 82, §1° ADCT · RICMS-MT, art. 72, §5°-C</div>
+          </div>
+          <div class="tooltip-popover" id="tt-fecep-contrib" role="tooltip" style="left:auto;right:0;top:calc(100% + .5rem);">
+            <div class="tooltip-popover-header">
+              <div class="tooltip-popover-title">FECEP — Hipóteses de incidência</div>
+              <button type="button" class="tooltip-close-btn" onclick="event.preventDefault();toggleTooltip('tt-fecep-contrib')" aria-label="Fechar">✕</button>
+            </div>
+            <div class="tooltip-popover-body">
+              <p>O FECEP — Fundo Estadual de Combate e Erradicação da Pobreza — é financiado por um adicional de 2% sobre a alíquota interna do ICMS, autorizado pelo art. 82, §1° do ADCT da CF/88 e regulamentado no RICMS-MT. O adicional incide apenas nas operações com os seguintes produtos. Se a mercadoria não se enquadrar em nenhuma dessas categorias, mantenha a opção <strong>Não</strong> selecionada.</p>
+              <div class="tooltip-section-label">Produtos sujeitos ao FECEP em MT</div>
+              <table style="width:100%;border-collapse:collapse;font-size:0.8125rem;margin-top:0.625rem;">
+  <thead><tr style="background:#f3f4f6;">
+    <th style="text-align:left;padding:0.375rem 0.5rem;border:1px solid #E5E7EB;font-weight:700;">Produto</th>
+    <th style="text-align:left;padding:0.375rem 0.5rem;border:1px solid #E5E7EB;font-weight:700;">NCM</th>
+    <th style="text-align:left;padding:0.375rem 0.5rem;border:1px solid #E5E7EB;font-weight:700;">Observação</th>
+  </tr></thead>
+  <tbody>
+    <tr><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Fumo e derivados do tabaco</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">2401–2403</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr style="background:#fafafa;"><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Bebidas alcoólicas</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">2203–2208</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Exceto cerveja, chope e aguardente de cana/melaço</td></tr>
+    <tr><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Armas e munições</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">9301–9307</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr style="background:#fafafa;"><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Fogos de artifício</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">3604</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Embarcações esportivas e de recreação</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">8903</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr style="background:#fafafa;"><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Aeronaves de uso particular (jatos e aviões)</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">8802.11–8802.40</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr style="background:#fafafa;"><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Joias, semijoias e pedras preciosas</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">7101–7116</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Perfumes e cosméticos de luxo</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">3303–3307</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;"></td></tr>
+    <tr style="background:#fafafa;"><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Energia elétrica</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">2716</td><td style="padding:0.3rem 0.5rem;border:1px solid #E5E7EB;">Apenas acima de 300 kWh/mês</td></tr>
+  </tbody>
+</table>
+              <div class="tooltip-law"><strong>Base:</strong> CF/88, art. 82, §1° ADCT · RICMS-MT, art. 72, §5°-C · NT 001/2024, item 1.6</div>
+            </div>
+          </div>
+        </label>
+        <div id="fecepShow" class="hidden"></div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-left"><button type="button" class="btn-back" onclick="voltar()" aria-label="Voltar para o passo anterior">Voltar</button></div>
+        <div class="nav-right">
+          <button type="button" class="btn-clear" onclick="limparTudo()" aria-label="Limpar todos os campos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>Limpar</button>
+          <button type="button" class="btn-next" onclick="avancar()" aria-label="Avançar para o próximo passo">Avançar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== STEP 3: Benefícios =================== -->
+    <div class="step-panel" id="panel3" style="display:none;">
+      <div class="panel-body">
+        <div class="panel-header">
+          <div class="panel-header-icon purple" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg></div>
+          <div><h2 id="panel3-heading" tabindex="-1">Benefícios Fiscais</h2><p>Selecione o tratamento tributário diferenciado, se aplicável</p></div>
+        </div>
+        <div class="field-block mb-4" id="divBeneficios">
+          <fieldset>
+            <legend>Previsão de Benefício Fiscal no destino (MT)?<span class="req" aria-hidden="true">*</span><span class="sr-only">(obrigatório)</span></legend>
+            <div class="toggle-group-h">
+              <div class="toggle-item"><input type="radio" id="beneficioNao" name="beneficios" checked onchange="definirBeneficio()"><label class="toggle-btn act-purple" for="beneficioNao">Não</label></div>
+              <div class="toggle-item"><input type="radio" id="convenio" name="beneficios" onchange="definirBeneficio()"><label class="toggle-btn act-purple" for="convenio">Convênio ICMS 52/91</label></div>
+              <div class="toggle-item tooltip-anchor" style="position:relative;">
+                <input type="radio" id="reducaoBase" name="beneficios" onchange="definirBeneficio()">
+                <label class="toggle-btn act-purple" for="reducaoBase" style="display:flex;align-items:center;gap:.375rem;">
+                  Art. 24 do Anexo V do RICMS
+                </label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div id="divTipo" class="hidden mt-4 tooltip-anchor" style="position:relative;border-color:#E5E7EB !important;">
+          <div class="toggle-card green" style="max-width:440px;border:none !important;background:transparent !important;padding:0 !important;">
+            <fieldset>
+              <legend style="display:flex;align-items:center;gap:.5rem;">Tipo da mercadoria (Conv. 52/91)<span class="req" aria-hidden="true" style="margin-left:4px">*</span><span class="sr-only">(obrigatório)</span>
+                <button type="button" class="tooltip-btn" onclick="toggleTooltip('tt-conv5291')" aria-expanded="false" aria-controls="tt-conv5291" aria-label="Ajuda Convênio 52/91" style="margin-left:.25rem;">ⓘ</button>
+              </legend>
+              <div class="toggle-group">
+                <div class="toggle-item"><input type="radio" id="agricola" name="tipoProd"><label class="toggle-btn act-green" for="agricola">Agrícola (red. 32,95%)</label></div>
+                <div class="toggle-item"><input type="radio" id="industrial" name="tipoProd"><label class="toggle-btn act-green" for="industrial">Industrial (red. 48,23%)</label></div>
+              </div>
+            </fieldset>
+          </div>
+          <div class="tooltip-popover" id="tt-conv5291" role="tooltip" style="max-width:460px;">
+            <div class="tooltip-popover-header">
+              <div class="tooltip-popover-title">Convênio ICMS 52/91 — reduções e cargas</div>
+              <button type="button" class="tooltip-close-btn" onclick="toggleTooltip('tt-conv5291')" aria-label="Fechar">✕</button>
+            </div>
+            <div class="tooltip-popover-body">
+              <p>O Conv. ICMS 52/91 estabelece cargas tributárias reduzidas para máquinas e implementos arrolados em seus Anexos.</p>
+              <div class="tooltip-section-label">Máquinas agrícolas — Anexo II</div>
+              <ul class="tooltip-list">
+                <li>Redução de BC: <strong>32,95%</strong> da base cheia</li>
+                <li>Carga interestadual (origem Sul/Sudeste ex. ES): <strong>4,1%</strong></li>
+                <li>Carga interestadual (demais): <strong>7,0%</strong></li>
+              </ul>
+              <div class="tooltip-section-label">Máquinas industriais — Anexo I</div>
+              <ul class="tooltip-list">
+                <li>Redução de BC: <strong>51,77%</strong> da base cheia (= 48,23% de desconto)</li>
+                <li>Carga interestadual (origem Sul/Sudeste ex. ES): <strong>5,14%</strong></li>
+                <li>Carga interestadual (demais): <strong>8,80%</strong></li>
+              </ul>
+              <div class="tooltip-alert">
+                <strong>NT 018/2024-UDCR/UNERC.</strong>
+                O ICMS_origem deduzido na fórmula do DIFAL é a <em>carga reduzida do Convênio</em>, não o produto da alíquota interestadual nominal
+              </div>
+              <div class="tooltip-law"><strong>Base:</strong> Conv. ICMS 52/91, cláusula quinta · NT 018/2024, cenário 3 · RICMS-MT, art. 25 do Anexo V</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-left"><button type="button" class="btn-back" onclick="voltar()" aria-label="Voltar para o passo anterior">Voltar</button></div>
+        <div class="nav-right">
+          <button type="button" class="btn-clear" onclick="limparTudo()" aria-label="Limpar todos os campos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>Limpar</button>
+          <button type="button" class="btn-next" onclick="avancar()" aria-label="Avançar para o próximo passo">Avançar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== STEP 4: Despesas =================== -->
+    <div class="step-panel" id="panel4" style="display:none;">
+      <div class="panel-body">
+        <div class="panel-header">
+          <div class="panel-header-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+          <div><h2 id="panel4-heading" tabindex="-1">Despesas Adicionais</h2><p>Informe as demais despesas que compõem a base de cálculo</p></div>
+        </div>
+        <div class="toggle-card mb-4" id="cardSimplesFrete">
+          <fieldset>
+            <legend><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg></span>Transportadora optante pelo Simples Nacional?</legend>
+            <div class="toggle-group">
+              <div class="toggle-item"><input type="radio" id="simplesNaoFrete" name="simplesTransportadora" checked onchange="definirSimples()"><label class="toggle-btn act-green" for="simplesNaoFrete">Não</label></div>
+              <div class="toggle-item"><input type="radio" id="simplesSimFrete" name="simplesTransportadora" onchange="definirSimples()"><label class="toggle-btn act-green" for="simplesSimFrete">Sim</label></div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="values-card" id="container-difal__inputs">
+          <div class="values-card-title" id="valores-bc-titulo">Valores que compõem a Base de Cálculo</div>
+          <div class="fields-row mb-4">
+
+            <!-- ── FRETE ── -->
+            <div class="field-block tooltip-anchor">
+              <label class="field-label" for="frete">
+                Frete<span class="sr-only"> (em reais)</span>
+                <button type="button" class="tooltip-btn" onclick="toggleTooltip('tt-frete')" aria-expanded="false" aria-controls="tt-frete" aria-label="Ajuda sobre o campo Frete">ⓘ</button>
+              </label>
+              <div class="input-currency"><span class="prefix" aria-hidden="true">R$</span><input type="number" id="frete" class="form-input" value="0.00" min="0" step="0.01" placeholder="0,00"></div>
+              <div class="tooltip-popover" id="tt-frete" role="tooltip">
+                <div class="tooltip-popover-header">
+                  <div class="tooltip-popover-title">Frete — como preencher
+                  </div>
+                  <button type="button" class="tooltip-close-btn" onclick="toggleTooltip('tt-frete')" aria-label="Fechar ajuda">✕</button>
+                </div>
+                <div class="tooltip-popover-body">
+                  <p>Informe o valor do frete quando a operação estiver na modalidade <strong>FOB</strong>, o valor constar na NF-e e não houver CT-e emitido em nome do adquirente mato-grossense.</p>
+                  <div class="tooltip-law"><strong>Base legal:</strong> LC 87/96, art. 13, §1°, II · RICMS-MT, art. 3°, XIV e art. 96, §1°-A</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── IPI ── -->
+            <div class="field-block tooltip-anchor">
+              <label class="field-label" for="ipi">
+                IPI<span class="sr-only"> (em reais)</span>
+                <button type="button" class="tooltip-btn" onclick="toggleTooltip('tt-ipi')" aria-expanded="false" aria-controls="tt-ipi" aria-label="Ajuda sobre o campo IPI">ⓘ</button>
+              </label>
+              <div class="input-currency"><span class="prefix" aria-hidden="true">R$</span><input type="number" id="ipi" class="form-input" value="0.00" min="0" step="0.01" placeholder="0,00"></div>
+              <div class="tooltip-popover" id="tt-ipi" role="tooltip" style="left:auto;right:0;">
+                <div class="tooltip-popover-header">
+                  <div class="tooltip-popover-title">IPI — integração à base de cálculo
+                  </div>
+                  <button type="button" class="tooltip-close-btn" onclick="toggleTooltip('tt-ipi')" aria-label="Fechar ajuda">✕</button>
+                </div>
+                <div class="tooltip-popover-body">
+                  <p>Informe o valor do IPI destacado na NF-e.</p>
+                  <p>Nas aquisições destinadas a <strong>uso, consumo ou ativo imobilizado</strong> — hipóteses do DIFAL (art. 3°, XIII RICMS-MT) — o IPI integra a base de cálculo do ICMS. A exclusão prevista no art. 155, §2°, XI da CF/88 é restrita a operações entre contribuintes com destino à industrialização ou comercialização, não se aplicando ao DIFAL.</p>
+                  <div class="tooltip-law"><strong>Base legal:</strong> CF/88, art. 155, §2°, XI · LC 87/96, art. 13, §2° · RICMS-MT, art. 96, §1°-A</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fields-row mb-4">
+
+            <!-- ── SEGURO ── -->
+            <div class="field-block tooltip-anchor">
+              <label class="field-label" for="seguro">
+                Seguro<span class="sr-only"> (em reais)</span>
+                <button type="button" class="tooltip-btn" onclick="toggleTooltip('tt-seguro')" aria-expanded="false" aria-controls="tt-seguro" aria-label="Ajuda sobre o campo Seguro">ⓘ</button>
+              </label>
+              <div class="input-currency"><span class="prefix" aria-hidden="true">R$</span><input type="number" id="seguro" class="form-input" value="0.00" min="0" step="0.01" placeholder="0,00"></div>
+              <div class="tooltip-popover" id="tt-seguro" role="tooltip">
+                <div class="tooltip-popover-header">
+                  <div class="tooltip-popover-title">Seguro — composição da BC
+                  </div>
+                  <button type="button" class="tooltip-close-btn" onclick="toggleTooltip('tt-seguro')" aria-label="Fechar ajuda">✕</button>
+                </div>
+                <div class="tooltip-popover-body">
+                  <p>Informe o valor do seguro de transporte ou da mercadoria cobrado do destinatário ou a ele transferido.</p>
+                  <div class="tooltip-law"><strong>Base legal:</strong> LC 87/96, art. 13, §1°, II · RICMS-MT, art. 96, §1°-A</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── OUTRAS DESPESAS ── -->
+            <div class="field-block tooltip-anchor">
+              <label class="field-label" for="outros">
+                Outras despesas<span class="sr-only"> (em reais)</span>
+                <button type="button" class="tooltip-btn" onclick="toggleTooltip('tt-outros')" aria-expanded="false" aria-controls="tt-outros" aria-label="Ajuda sobre o campo Outras despesas">ⓘ</button>
+              </label>
+              <div class="input-currency"><span class="prefix" aria-hidden="true">R$</span><input type="number" id="outros" class="form-input" value="0.00" min="0" step="0.01" placeholder="0,00"></div>
+              <div class="tooltip-popover" id="tt-outros" role="tooltip" style="left:auto;right:0;">
+                <div class="tooltip-popover-header">
+                  <div class="tooltip-popover-title">Outras despesas — composição da BC
+                  </div>
+                  <button type="button" class="tooltip-close-btn" onclick="toggleTooltip('tt-outros')" aria-label="Fechar ajuda">✕</button>
+                </div>
+                <div class="tooltip-popover-body">
+                  <p>Informe outros encargos cobrados do destinatário ou a ele transferidos em razão da operação, tais como:</p>
+                  <ul class="tooltip-list">
+                    <li>Embalagem especial ou acondicionamento</li>
+                    <li>Manuseio, despacho e armazenagem</li>
+                    <li>Outras despesas acessórias constantes da NF-e</li>
+                  </ul>
+                  <p>Todos os encargos transferíveis ao destinatário integram a Base de Cálculo do DIFAL, ainda que cobrados por terceiros.</p>
+                  <div class="tooltip-law"><strong>Base legal:</strong> LC 87/96, art. 13, §1°, II · RICMS-MT, art. 96, §1°-A</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── ICMS FRETE ORIGEM ── -->
+          <div class="field-block">
+            <label class="field-label" for="icmsdigitadofrete">
+              ICMS sobre o frete pago ao Estado de origem<span class="sr-only"> (em reais, opcional)</span>
+            </label>
+            <div class="input-currency" style="max-width:50%"><span class="prefix" aria-hidden="true">R$</span><input type="number" id="icmsdigitadofrete" class="form-input" value="0.00" min="0" step="0.01" placeholder="0,00"></div>
+          <input type="number" id="alqInterestadual" class="hidden" disabled aria-hidden="true">
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-left"><button type="button" class="btn-back" onclick="voltar()" aria-label="Voltar para o passo anterior">Voltar</button></div>
+        <div class="nav-right">
+          <button type="button" class="btn-clear" onclick="limparTudo()" aria-label="Limpar todos os campos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>Limpar</button>
+          <button type="button" class="btn-calc" onclick="calcularICMSDifal()" aria-label="Calcular ICMS DIFAL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>Calcular ICMS DIFAL</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== RESULTS =================== -->
+    <div class="step-panel" id="panelResults" style="display:none;">
+      <div class="panel-body">
+        <div class="panel-header">
+          <div class="panel-header-icon green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h2 id="panelResults-heading" tabindex="-1">Resultado do Cálculo</h2>
+            <p>ICMS Diferencial de Alíquota</p>
+          </div>
+        </div>
+        <div aria-live="polite" aria-atomic="false" id="results-live-region">
+          <div id="resultBaseCalculo"></div>
+          <div id="result"></div>
+          <div id="resultFecep"></div>
+          <div id="resultCodigos"></div>
+        </div>
+        <div id="emissao" class="hidden"></div>
+        <div id="memoriaCalculo" class="memoria-calculo hidden"></div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-left">
+          <button type="button" class="btn-back" onclick="voltarDoResultado()">← Nova Simulação</button>
+        </div>
+        <div class="nav-right" style="align-items:center; display:flex; gap:0.75rem;">
+          <div class="result-codes-inline hidden" id="codigosNav"></div>
+          <a href="https://www.sefaz.mt.gov.br/arrecadacao/darlivre/menudarnovo?tipoTributo=28&tipoContribuinte=2&pagn=contribuinte"
+             class="btn-emitir hidden" id="btnEmitirNav"
+             target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Emitir DAR
+          </a>
+          <button type="button" class="btn-print" onclick="imprimirCalculo()" aria-label="Imprimir memória de cálculo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+            Imprimir
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /panel-card -->
+
+  <!-- RESULTADO SEPARADO -->
+  <div id="result-card-ext" style="display:none; margin-top:1.5rem;"></div>
+
+  </div><!-- /wrapperContrib -->
+
+
+</div><!-- /app-wrapper -->
+
+<div class="app-wrapper" style="padding-bottom:0;">
+  <div style="margin-top:1.5rem;border-top:1px solid #E5E7EB;padding:1rem 0 2rem;">
+    <p style="font-size:0.78rem;color:#6B7280;line-height:1.65;text-align:justify;">
+      <strong style="color:#374151;"></strong>
+      Este simulador tem caráter exclusivamente informativo e educacional. Os valores apurados dependem da exatidão dos dados informados e não dispensam a consulta à legislação vigente nem a orientação formal da SEFAZ-MT.
+    </p>
+  </div>
+</div>
+</div><!-- /sefaz-difal-app -->
+
+<script>
+// ============================================================
+// WIZARD NAVIGATION
+// ============================================================
+let currentStep = 1;
+const totalSteps = 4;
+
+const STEP_LABELS = [
+  'Passo 1 de 4: Identificação da Operação',
+  'Passo 2 de 4: Valores e Tributação',
+  'Passo 3 de 4: Benefícios Fiscais',
+  'Passo 4 de 4: Despesas Adicionais'
+];
+
+function updateStepper(moveFocus) {
+  for (let i = 1; i <= totalSteps; i++) {
+    const ind = document.getElementById('stepInd' + i);
+    const line = document.getElementById('line' + (i - 1));
+    if (!ind) continue;
+    ind.className = 'step';
+
+    if (i < currentStep) {
+      ind.classList.add('completed');
+      ind.setAttribute('aria-label', STEP_LABELS[i-1] + ' — concluído');
+      ind.removeAttribute('aria-current');
+    } else if (i === currentStep) {
+      ind.classList.add('active');
+      ind.setAttribute('aria-current', 'step');
+      ind.setAttribute('aria-label', STEP_LABELS[i-1] + ' — ativo');
+    } else {
+      ind.setAttribute('aria-label', STEP_LABELS[i-1] + ' — pendente');
+      ind.removeAttribute('aria-current');
+    }
+    if (line) { line.className = i <= currentStep ? 'step-line completed' : 'step-line'; }
+  }
+
+  // Show/hide panels using ONLY CSS class (no hidden attribute)
+  for (let i = 1; i <= totalSteps; i++) {
+    const panel = document.getElementById('panel' + i);
+    if (panel) { panel.classList.remove('active'); panel.removeAttribute('hidden'); panel.style.display = 'none'; }
+  }
+  const prEl = document.getElementById('panelResults');
+  if (prEl) { prEl.classList.remove('active'); prEl.style.display = 'none'; }
+
+  const activePanel = document.getElementById('panel' + currentStep);
+  if (activePanel) { activePanel.classList.add('active'); activePanel.style.display = 'block'; }
+
+  // Move focus to the panel heading for screen readers
+  if (moveFocus !== false) {
+    const heading = document.getElementById('panel' + currentStep + '-heading');
+    if (heading) { setTimeout(() => heading.focus(), 50); }
+  }
+}
+
+function validarStep(step) {
+  const erros = [];
+  if (step === 1) {
+    if (!document.getElementById("estado").value) erros.push({ campo: "estado", mensagem: "Estado de origem da mercadoria" });
+    if (!document.getElementById("simplesSimMercadoria").checked && !document.getElementById("simplesNaoMercadoria").checked) erros.push({ campo: "simplesMercadoria", mensagem: "Vendedor optante pelo Simples Nacional", tipo: "radio" });
+  }
+  if (step === 2) {
+    const vOper = document.getElementById("vOper");
+    if (!vOper.value || vOper.value === '' || parseFloat(vOper.value) === 0) erros.push({ campo: "vOper", mensagem: "Preço total da mercadoria" });
+    if (!document.getElementById("alqInterna").value) erros.push({ campo: "alqInterna", mensagem: "Alíquota Interna (MT)" });
+  }
+  if (step === 3) {
+    if (!document.getElementById("beneficioNao").checked && !document.getElementById("convenio").checked && !document.getElementById("reducaoBase").checked) erros.push({ campo: "beneficios", mensagem: "Benefício fiscal no destino", tipo: "radio" });
+    if (document.getElementById("convenio").checked && !document.getElementById("agricola").checked && !document.getElementById("industrial").checked) erros.push({ campo: "tipoProd", mensagem: "Tipo da mercadoria (Agrícola/Industrial)", tipo: "radio" });
+  }
+  if (step === 4) {
+    // simplesTransportadora is pre-checked by default — no validation needed
+  }
+  return erros;
+}
+
+function avancar() {
+  const erros = validarStep(currentStep);
+  if (erros.length > 0) { mostrarErrosValidacao(erros); return; }
+  limparErrosValidacao();
+  if (currentStep < totalSteps) { currentStep++; updateStepper(); scrollToTop(); }
+}
+
+function voltar() {
+  limparErrosValidacao();
+  if (currentStep > 1) { currentStep--; updateStepper(); scrollToTop(); }
+}
+
+function voltarDoResultado() {
+  currentStep = 1;
+  var _pr=document.getElementById('panelResults'); if(_pr){_pr.classList.remove('active');_pr.style.display='none';}
+  updateStepper();
+  scrollToTop();
+}
+
+function scrollToTop() {
+  const sw = document.querySelector('#sefaz-difal-app .stepper-wrapper:not([style*="display: none"])') || document.querySelector('#sefaz-difal-app .panel-card');
+  if (sw) sw.scrollIntoView({ behavior: 'smooth' });
+}
+
+function limparTudo() {
+  document.querySelectorAll('#sefaz-difal-app input[type=number]').forEach(i => { i.value = "0.00"; i.disabled = false; });
+  document.querySelectorAll('#sefaz-difal-app input[type=radio]').forEach(r => { r.checked = false; });
+  document.querySelectorAll('#sefaz-difal-app input[type=checkbox]').forEach(c => { c.checked = false; });
+  document.querySelectorAll('#sefaz-difal-app select').forEach(s => { s.selectedIndex = 0; });
+  // Re-check defaults after mass uncheck
+  document.getElementById('importadaNao').checked = true;
+  document.getElementById('simplesNaoMercadoria').checked = true;
+  document.getElementById('simplesNaoFrete').checked = true;
+  document.getElementById('beneficioNao').checked = true;
+  document.getElementById('nc-beneficioNao').checked = true;
+  document.getElementById('nc-importadaNao').checked = true;
+  document.getElementById('divTipo').classList.add('hidden');
+  document.getElementById('fecepShow').classList.add('hidden');
+  limparErrosValidacao();
+  limparResultado();
+  currentStep = 1;
+  updateStepper(false); // no focus move on manual clear
+  const panel1h = document.getElementById('panel1-heading');
+  if (panel1h) setTimeout(() => panel1h.focus(), 50);
+}
+
+// ============================================================
+// CALCULADORA DIFAL — LÓGICA 100% PRESERVADA
+// ============================================================
+window.ALIQUOTA_FECEP = 0.02;
+
+function arredondar(valor, casasDecimais = 2) { if (isNaN(valor)) return 0; const m = Math.pow(10, casasDecimais); return Math.round(valor * m) / m; }
+function maiorOuIgual(a, b) { return arredondar(a) >= arredondar(b); }
+function maior(a, b) { return arredondar(a) > arredondar(b); }
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Show Contribuinte wizard by default
+  if (typeof selecionarModo === 'function') {
+    selecionarModo('contrib');
+  }
+  // Initialize NC form state
+  if (typeof ncDefinirBeneficio === 'function') ncDefinirBeneficio();
+  if (typeof ncDefinirFecep === 'function') ncDefinirFecep();
+});
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#sefaz-difal-app input[type=number]').forEach(input => {
+    input.addEventListener('focusin', e => { if (e.target.value === '0.00') e.target.value = ''; });
+    input.addEventListener('focusout', e => { if (e.target.value === '') e.target.value = '0.00'; });
+    input.addEventListener('input', function() { this.classList.remove('input-error'); });
+  });
+  document.querySelectorAll('#sefaz-difal-app input[type=radio], #sefaz-difal-app input[type=checkbox]').forEach(r => {
+    r.addEventListener('change', function() { this.classList.remove('input-error'); const g = this.closest('.toggle-group, .toggle-group-h, .toggle-card'); if (g) g.classList.remove('input-error'); });
+  });
+  document.querySelectorAll('#sefaz-difal-app select').forEach(s => { s.addEventListener('change', function() { this.classList.remove('input-error'); }); });
+});
+
+function limparResultado() {
+  const el = document.getElementById("panelResults");
+  if (el) { el.classList.remove("active"); el.style.display = "none"; }
+  ["resultBaseCalculo","result","resultFecep","resultCodigos"].forEach(id => document.getElementById(id).innerHTML = "");
+  document.getElementById("emissao").classList.add("hidden");
+  document.getElementById("memoriaCalculo").innerHTML = "";
+  document.getElementById("memoriaCalculo").classList.add("hidden");
+  const codigosNav = document.getElementById("codigosNav");
+  const btnEmitir = document.getElementById("btnEmitirNav");
+  if (codigosNav) codigosNav.classList.add("hidden");
+  if (btnEmitir) btnEmitir.classList.add("hidden");
+}
+
+function atualizarAliquotas() { document.getElementById("alqInterestadual").value = parseInt(document.getElementById("estado").value); }
+
+function definirFecep() { document.getElementById("fecepShow").classList.toggle("hidden", !document.getElementById("fecepCheckbox").checked); }
+
+function definirSimples() {
+  const sm = document.getElementById('simplesSimMercadoria').checked;
+  const sf = document.getElementById('simplesSimFrete').checked;
+  const im = document.getElementById("icmsdigitadomercadoria");
+  const ifr = document.getElementById("icmsdigitadofrete");
+  if (sm) { im.value = 0.00; im.disabled = true; } else { im.disabled = false; }
+  if (sf) { ifr.value = 0.00; ifr.disabled = true; } else { ifr.disabled = false; }
+  definirBeneficio();
+}
+
+function definirBeneficio() {
+  const t = document.getElementById("divTipo");
+  if (document.getElementById("convenio").checked) t.classList.remove("hidden");
+  else t.classList.add("hidden");
+}
+
+function definirReducaoBaseCalculo(b) {
+  let r = 1.0;
+  if (b.get("temReducaoBase")) r = 0.7059;
+  if (b.get("temConvenio")) { r = b.get("ehMercadoriaAgricola") ? 0.3295 : 0.5177; }
+  return r;
+}
+
+function definirCreditoDeReducaoBaseCalculo(b) {
+  let c = 1;
+  if (b.get("ehMercadoriaImportada")) { c = 0.04; }
+  else {
+    c = b.get("alqInterestadualFracionada");
+    if (b.get("temConvenio")) {
+      if (b.get("ehMercadoriaAgricola")) { c = b.get("alqInterestadualInteira") == 7 ? 0.041 : 0.07; }
+      else { c = b.get("alqInterestadualInteira") == 7 ? 0.0514 : 0.088; }
+    }
+  }
+  return c;
+}
+
+function obterBeneficiosBaseCalculo() {
+  const b = new Map();
+  b.set("alqInterestadualFracionada", parseFloat(document.getElementById("alqInterestadual").value) / 100);
+  b.set("alqInterestadualInteira", document.getElementById("alqInterestadual").value);
+  b.set("temReducaoBase", document.getElementById("reducaoBase").checked);
+  b.set("temConvenio", document.getElementById("convenio").checked);
+  b.set("ehMercadoriaAgricola", document.getElementById("agricola").checked);
+  b.set("ehMercadoriaImportada", document.getElementById("importadaSim").checked);
+  return b;
+}
+
+function icmsOrigemDigitado() {
+  return { icmsOrigemFreteDigitado: arredondar(parseFloat(document.getElementById("icmsdigitadofrete").value) || 0), icmsOrigemMercDigitado: arredondar(parseFloat(document.getElementById("icmsdigitadomercadoria").value) || 0) };
+}
+
+function calcularIcmsOrigemFreteComImportacao() { const f=arredondar(parseFloat(document.getElementById("frete").value)||0); const {icmsOrigemFreteDigitado:d}=icmsOrigemDigitado(); const c=arredondar(f*0.04); if(maiorOuIgual(d,c)) return c; const v=arredondar(f-d); return arredondar((v/(1-0.04))*0.04); }
+function calcularIcmsOrigemMercComImportacao() { const o=arredondar(parseFloat(document.getElementById("vOper").value)||0); const {icmsOrigemMercDigitado:d}=icmsOrigemDigitado(); const c=arredondar(o*0.04); if(maiorOuIgual(d,c)) return c; const v=arredondar(o-d); return arredondar((v/(1-0.04))*0.04); }
+function calcularIcmsOrigemFreteSemImportacao() { const f=arredondar(parseFloat(document.getElementById("frete").value)||0); const a=parseFloat(document.getElementById("alqInterestadual").value)/100; const {icmsOrigemFreteDigitado:d}=icmsOrigemDigitado(); const fc=arredondar(f*a); if(maiorOuIgual(d,fc)) return fc; const v=arredondar(f-d); return arredondar((v/(1-a))*a); }
+function calcularIcmsOrigemMercSemImportacao() { const o=arredondar(parseFloat(document.getElementById("vOper").value)||0); const b=obterBeneficiosBaseCalculo(); let cr=definirCreditoDeReducaoBaseCalculo(b); const {icmsOrigemMercDigitado:d}=icmsOrigemDigitado(); const fs=arredondar(o*cr); if(maiorOuIgual(d,fs)) return fs; const v=arredondar(o-d); return arredondar((v/(1-cr))*cr); }
+
+function calcularIcmsDaNota() {
+  const e=document.getElementById('importadaSim').checked;
+  return { icmsOrigemFrete: arredondar(e?calcularIcmsOrigemFreteComImportacao():calcularIcmsOrigemFreteSemImportacao()), icmsOrigemMERC: arredondar(e?calcularIcmsOrigemMercComImportacao():calcularIcmsOrigemMercSemImportacao()) };
+}
+
+function obterICMSOrigemMercadoria() {
+  const o=arredondar(parseFloat(document.getElementById("vOper").value)||0); const e=document.getElementById('importadaSim').checked; const {icmsOrigemMercDigitado:d}=icmsOrigemDigitado();
+  if(e){const c=arredondar(o*0.04); return d>=c?c:arredondar(d);}
+  const b=obterBeneficiosBaseCalculo(); let cr=definirCreditoDeReducaoBaseCalculo(b); const f=arredondar(o*cr);
+  return maior(d,f)?arredondar(f):arredondar(d);
+}
+function obterICMSOrigemFrete() {
+  const f=arredondar(parseFloat(document.getElementById("frete").value)||0); const e=document.getElementById('importadaSim').checked; const {icmsOrigemFreteDigitado:d}=icmsOrigemDigitado();
+  if(e){const c=arredondar(f*0.04); return d>=c?c:arredondar(d);}
+  const a=parseFloat(document.getElementById("alqInterestadual").value)/100; const fc=arredondar(f*a);
+  return maior(d,fc)?arredondar(fc):arredondar(d);
+}
+
+function calcularCustoTotal() {
+  const o=arredondar(parseFloat(document.getElementById("vOper").value)||0),ip=arredondar(parseFloat(document.getElementById("ipi").value)||0),f=arredondar(parseFloat(document.getElementById("frete").value)||0),s=arredondar(parseFloat(document.getElementById("seguro").value)||0),ou=arredondar(parseFloat(document.getElementById("outros").value)||0);
+  return {vMerc:arredondar(o-obterICMSOrigemMercadoria()),vFrete:arredondar(f-obterICMSOrigemFrete()),vOutros:arredondar(s+ou)};
+}
+
+function calcularBaseCalculo() {
+  const{vMerc,vFrete,vOutros}=calcularCustoTotal(); let a=parseFloat(document.getElementById("alqInterna").value)/100;
+  const b=obterBeneficiosBaseCalculo(),vc=arredondar(vMerc+(parseFloat(document.getElementById("ipi").value)||0)),r=definirReducaoBaseCalculo(b);
+  if(document.getElementById("fecepCheckbox").checked) a+=window.ALIQUOTA_FECEP;
+  return{baseMerc:arredondar((vc*r)/(1-a)),baseOutros:arredondar(((vFrete+vOutros)*r)/(1-a))};
+}
+
+function calcularFECEP() { if(!document.getElementById("fecepCheckbox").checked) return 0; const{baseMerc:m,baseOutros:o}=calcularBaseCalculo(); return arredondar((m+o)*window.ALIQUOTA_FECEP); }
+function calcularIcmsTotal() { const{baseMerc:m,baseOutros:o}=calcularBaseCalculo(); return arredondar((m+o)*(parseFloat(document.getElementById("alqInterna").value)/100)); }
+
+function calcularICMSDifal() {
+  // -- 1. Collect inputs safely --
+  var vOperEl = document.getElementById("vOper");
+  var alqInternaEl = document.getElementById("alqInterna");
+  var alqInterestadualEl = document.getElementById("alqInterestadual");
+  var fecepEl = document.getElementById("fecepCheckbox");
+  var importadaEl = document.getElementById("importadaSim");
+  var freteEl = document.getElementById("frete");
+  var ipiEl = document.getElementById("ipi");
+  var seguroEl = document.getElementById("seguro");
+  var outrosEl = document.getElementById("outros");
+  var icmsOrigMercEl = document.getElementById("icmsdigitadomercadoria");
+  var icmsOrigFreteEl = document.getElementById("icmsdigitadofrete");
+
+  var vOper = parseFloat(vOperEl ? vOperEl.value : 0) || 0;
+  var alqInterna = parseFloat(alqInternaEl ? alqInternaEl.value : 0) / 100 || 0;
+  // If alqInterestadual hidden field is empty, derive from estado select
+  var _estadoVal = document.getElementById('estado') ? parseFloat(document.getElementById('estado').value) : 0;
+  var _alqInterRaw = alqInterestadualEl && alqInterestadualEl.value ? parseFloat(alqInterestadualEl.value) : _estadoVal;
+  var alqInter = (_alqInterRaw || 0) / 100;
+  // Sync the hidden field
+  if (alqInterestadualEl && !alqInterestadualEl.value && _estadoVal) alqInterestadualEl.value = _estadoVal;
+  var frete = parseFloat(freteEl ? freteEl.value : 0) || 0;
+  var ipi = parseFloat(ipiEl ? ipiEl.value : 0) || 0;
+  var seguro = parseFloat(seguroEl ? seguroEl.value : 0) || 0;
+  var outros = parseFloat(outrosEl ? outrosEl.value : 0) || 0;
+  var icmsOrigMerc = parseFloat(icmsOrigMercEl ? icmsOrigMercEl.value : 0) || 0;
+  // Simples Nacional: força ICMS origem = 0 (remessa sem débito de ICMS)
+  var _snMerc = document.getElementById('simplesSimMercadoria') && document.getElementById('simplesSimMercadoria').checked;
+  var _snFrete = document.getElementById('simplesSimFrete') && document.getElementById('simplesSimFrete').checked;
+  if (_snMerc) icmsOrigMerc = 0;
+  if (_snFrete) icmsOrigFrete = 0;
+  var icmsOrigFrete = parseFloat(icmsOrigFreteEl ? icmsOrigFreteEl.value : 0) || 0;
+  var temFecep = fecepEl ? fecepEl.checked : false;
+  var ehImportada = importadaEl ? importadaEl.checked : false;
+
+  // -- 2. Validate minimally --
+  console.log("calcularICMSDifal: vOper="+vOper+" alqInterna="+alqInterna+" alqInter="+alqInter);
+  function showCalcError(msg) {
+    var panel = document.querySelector("#sefaz-difal-app .step-panel.active .panel-body");
+    var existing = document.getElementById("calc-error-inline");
+    if (existing) existing.remove();
+    if (panel) {
+      var d = document.createElement("div");
+      d.id = "calc-error-inline";
+      d.style.cssText = "background:#fff0f0;border:2px solid #f87171;border-radius:.75rem;padding:.875rem 1.25rem;margin-bottom:1rem;font-size:.875rem;color:#c0392b;font-weight:600;";
+      d.textContent = "⚠ " + msg;
+      panel.insertBefore(d, panel.firstChild);
+    }
+  }
+  if (!vOper || vOper <= 0) { showCalcError("Informe o valor da mercadoria no passo 2 (campo Preço total)."); return; }
+  if (!alqInterna) { showCalcError("Selecione a alíquota interna no passo 2."); return; }
+  if (!alqInter) { showCalcError("Selecione o Estado de origem no passo 1."); return; }
+  var errInline = document.getElementById("calc-error-inline"); if(errInline) errInline.remove();
+
+  // -- 3. Benefícios --
+  var redBase = document.getElementById("reducaoBase");
+  var convenio = document.getElementById("convenio");
+  var agricola = document.getElementById("agricola");
+  var temReducao = redBase && redBase.checked;
+  var temConvenio = convenio && convenio.checked;
+  var red = 1.0;
+  if (temReducao) red = 0.7059;
+  if (temConvenio) red = (agricola && agricola.checked) ? 0.3295 : 0.5177;
+
+  // -- 4. ICMS origem e cálculo da BC (NT 001/2024) --
+  // Metodologia das Notas Técnicas SEFAZ-MT:
+  //
+  // CASO A — Com ICMS origem (informado > 0):
+  //   V_sem_icms = V_NF − ICMS_origem
+  //   BC_destino = V_sem_icms / (1 − alq_interna)
+  //   DIFAL = BC_destino × alq_interna − ICMS_origem
+  //   Ex: (1000−70)/0,83 × 0,17 − 70 = 120,48
+  //
+  // CASO B — Sem recolhimento na origem (ICMS = 0, ex: isenção, Simples):
+  //   V_sem_icms = V_NF (sem dedução, pois não houve ICMS)
+  //   BC_destino = V_NF / (1 − alq_interna)
+  //   ICMS_hip   = V_NF / (1 − alq_inter) × alq_inter
+  //   DIFAL      = BC_destino × alq_interna − ICMS_hip
+  //   Ex: 1000/0,83×0,17 − 1000/0,93×0,07 = 204,82 − 75,27 = 129,56
+
+  // NT 001/2024 + NT 018/2024: para Conv. 52/91, o ICMS a deduzir usa a "carga"
+  // interestadual definida pelo Convênio (não a alíquota nominal do estado).
+  // Ex: Sul/Sudeste 7% → industrial 5,14% · agrícola 4,10%
+  // Ex: outros 12%     → industrial 8,80% · agrícola 7,00%
+  // Para mercadoria importada: usa 4% (alqImportacao).
+  // Para frete, SEMPRE usa alqInter nominal (7% ou 12%) — mesmo quando mercadoria é importada.
+  var alqInterEfet = ehImportada ? 0.04 : alqInter;
+  var alqFreteCalc = alqInter; // frete sempre usa alíquota nominal da origem
+
+  var alqInterCalc = alqInterEfet; // para a mercadoria
+  if (temConvenio && !ehImportada) {
+    var _ehAgr = agricola && agricola.checked;
+    if (Math.abs(alqInter - 0.07) < 0.001) {
+      alqInterCalc = _ehAgr ? 0.041 : 0.0514; // Sul/Sudeste 7%
+    } else if (Math.abs(alqInter - 0.12) < 0.001) {
+      alqInterCalc = _ehAgr ? 0.07  : 0.088;  // outros 12%
+    }
+  }
+  var alqTot = temFecep ? alqInterna + 0.02 : alqInterna;
+
+  // NT 001/2024 — fórmula conforme planilha SEFAZ:
+  // Dedução por componente:
+  //   se icmsInformado >= fatorComp (vOper × alqInter) → deduz fatorComp (cap)
+  //   se icmsInformado  < fatorComp                    → deduz gross-up(vMerc_sem_IPI)
+  // IPI entra na base de cálculo (BC) mas NÃO no gross-up de dedução.
+
+  // -- Mercadoria --
+  var fatorMerc = arredondar(vOper * alqInterCalc);
+  var icmsDeducMerc, vMercNoIPI;
+  if (icmsOrigMerc >= fatorMerc) {
+    icmsDeducMerc = fatorMerc;
+    vMercNoIPI = arredondar(vOper - fatorMerc);
+  } else {
+    vMercNoIPI = arredondar(vOper - icmsOrigMerc);
+    // NT 018/2024: dedução = vMerc × cred / (1 − alqOrig_nominal)
+    // Denominador usa alíquota nominal do estado (não a carga do Conv52)
+    icmsDeducMerc = arredondar(vMercNoIPI * alqInterCalc / (1 - alqInterEfet));
+  }
+  var vMerc = arredondar(vMercNoIPI + ipi); // IPI integra a BC
+
+  // -- Frete --
+  var fatorFrete = arredondar(frete * alqFreteCalc);
+  var icmsDeducFrete, vFreteL;
+  if (frete > 0) {
+    if (icmsOrigFrete >= fatorFrete) {
+      icmsDeducFrete = fatorFrete;
+      vFreteL = arredondar(frete - fatorFrete);
+    } else {
+      vFreteL = arredondar(frete - icmsOrigFrete);
+      icmsDeducFrete = arredondar(vFreteL / (1 - alqFreteCalc) * alqFreteCalc);
+    }
+  } else {
+    icmsDeducFrete = 0;
+    vFreteL = 0;
+  }
+
+  // -- 5. Cálculo DIFAL --
+  var vOutros = arredondar(seguro + outros);
+  // Frete integra a mesma base de cálculo do DIFAL da mercadoria
+  var difalFrete = 0;
+  var baseMerc   = arredondar((vMerc   * red) / (1 - alqTot));
+  var baseOutros = arredondar(((vFreteL + vOutros) * red) / (1 - alqTot));
+  var baseTotal  = arredondar(baseMerc + baseOutros);
+  var icmsTotal  = arredondar(baseTotal * alqInterna);
+  var icmsDifal  = arredondar(icmsTotal - icmsDeducMerc - icmsDeducFrete);
+  var valorFecep = temFecep ? arredondar(baseTotal * 0.02) : 0;
+
+  var r = { basetotal: baseTotal, icmsDifal: icmsDifal, valorFecep: valorFecep };
+  // Store for gerarMemoriaCalculo
+  window._lastCalc = {
+    icmsOrigMercEfet: icmsDeducMerc,
+    icmsOrigFreteEfet: icmsDeducFrete,
+    icmsOrigMercDisplay: (icmsOrigMerc >= fatorMerc) ? fatorMerc : icmsOrigMerc,
+    icmsOrigFreteDisplay: (frete > 0) ? ((icmsOrigFrete >= fatorFrete) ? fatorFrete : icmsOrigFrete) : 0,
+    vMerc: vMerc,
+    vFreteL: vFreteL,
+    vOutros: vOutros,
+    baseMerc: baseMerc,
+    baseOutros: baseOutros,
+    baseTotal: baseTotal,
+    icmsTotal: icmsTotal,
+    icmsDifal: icmsDifal,
+    alqInterEfet: alqInterEfet,
+    icmsOrigHipotetico: (icmsOrigMerc <= 0),
+    alqInterCalc: alqInterCalc,
+    temConvenio52: temConvenio
+  };
+
+  // -- 6. Resultado em card separado abaixo do painel Despesas Adicionais --
+  var extCard = document.getElementById("result-card-ext");
+  if (!extCard) return;
+
+  var temFecepR = document.getElementById("fecepCheckbox") && document.getElementById("fecepCheckbox").checked;
+  var fecepCardHTML = temFecepR
+    ? '<div class="result-mcard fecep" style="flex:1;min-width:140px;"><span class="result-mcard-label">FECEP a recolher</span><span class="result-mcard-value">' + formatarReais(r.valorFecep) + '</span></div>'
+    : '';
+
+  var _semDifal = (r.icmsDifal <= 0);
+  var _difalCard = _semDifal
+    ? '<div class="result-mcard" style="flex:1;min-width:140px;background:#f1f5f0;border-color:#b5c4b0;">' +
+        '<span class="result-mcard-label" style="color:#3a5c35;">ICMS DIFAL a Recolher</span>' +
+        '<span class="result-mcard-value" style="color:#3a5c35;font-size:1.1rem;font-weight:700;">Não há DIFAL a recolher</span>' +
+        '<span style="display:block;font-size:.75rem;color:#5a7a55;margin-top:.375rem;">O crédito interestadual supera o ICMS apurado no destino.</span>' +
+      '</div>'
+    : '<div class="result-mcard total" style="flex:1;min-width:140px;"><span class="result-mcard-label">ICMS DIFAL a Recolher</span><span class="result-mcard-value">' + formatarReais(r.icmsDifal) + '</span></div>';
+  var _codigoBar = _semDifal ? '' :
+    '<div style="font-size:.8rem;color:#374151;background:#c3cfe5;border-radius:.75rem;padding:.875rem 1rem;margin-bottom:1.25rem;">' +
+      '<strong>Código de Receita DIFAL: 1317</strong>' + (temFecepR ? ' &nbsp;·&nbsp; <strong>FECEP: 9889</strong>' : '') +
+    '</div>';
+  var _btnEmitir = _semDifal ? '' :
+    '<a href="https://www.sefaz.mt.gov.br/arrecadacao/darlivre/menudarnovo?tipoTributo=28&tipoContribuinte=2&pagn=contribuinte" target="_blank" rel="noopener noreferrer" class="btn-emitir">Emitir DAR</a>';
+  extCard.innerHTML =
+    '<div class="panel-card" id="inline-result">' +
+      '<div class="panel-body">' +
+        '<div class="panel-header" style="margin-bottom:1.25rem;">' +
+          '<div class="panel-header-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>' +
+          '<div><h2 style="font-size:1.125rem;font-weight:400;">Resultado do Cálculo</h2>' +
+          '<p style="font-size:.875rem;color:#6B7280;">Simulação realizada em ' + _timestampSimulacao() + '</p></div>' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">' +
+          '<div class="result-mcard" style="flex:1;min-width:140px;"><span class="result-mcard-label">Base de Cálculo</span><span class="result-mcard-value">' + formatarReais(r.basetotal) + '</span></div>' +
+          fecepCardHTML +
+          _difalCard +
+        '</div>' +
+        _codigoBar +
+        '<div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;">' +
+          _btnEmitir +
+          '<button type="button" class="btn-back" onclick="reiniciarSimulador()">&#8592; Nova Simulação</button>' +
+          '<button type="button" class="btn-print" onclick="imprimirResultadoContrib()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1rem;height:1rem;"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg> Imprimir</button>' +
+        '</div>' +
+        '<div id="memoriaCalculo-inline" style="margin-top:1.25rem;"></div>' +
+      '</div>' +
+    '</div>';
+  extCard.style.display = 'block';
+  try { gerarMemoriaCalculo(r); } catch(e) { console.error("mem:", e); }
+  extCard.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function reiniciarSimulador() {
+  var extCard = document.getElementById('result-card-ext');
+  if (extCard) { extCard.style.display = 'none'; extCard.innerHTML = ''; }
+  limparTudo();
+}
+
+
+function validarCampos() { return validarStep(1).concat(validarStep(2)).concat(validarStep(3)).concat(validarStep(4)); }
+
+function mostrarErrosValidacao(erros) {
+  limparErrosValidacao();
+  erros.forEach(e => {
+    if (e.tipo === "radio") { const g = document.querySelector(`input[name="${e.campo}"]`)?.closest('.toggle-group, .toggle-group-h, .toggle-card'); if (g) g.classList.add('input-error'); }
+    else { const c = document.getElementById(e.campo); if (c) c.classList.add('input-error'); }
+  });
+  const d = document.createElement('div'); d.id = 'validation-errors'; d.className = 'error-message'; d.setAttribute('role','alert'); d.setAttribute('aria-live','assertive');
+  d.innerHTML = `<div class="error-message-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Por favor, preencha os campos obrigatórios:</div><ul class="error-message-list">${erros.map(e=>`<li>${e.mensagem}</li>`).join('')}</ul>`;
+  const pb = document.querySelector('.step-panel.active .panel-body');
+  if (pb) pb.insertBefore(d, pb.querySelector('.panel-header').nextSibling);
+}
+
+function limparErrosValidacao() { const e=document.getElementById('validation-errors'); if(e) e.remove(); document.querySelectorAll('#sefaz-difal-app .input-error').forEach(el=>el.classList.remove('input-error')); }
+
+function validateAndFormatInput(event) { let v=parseFloat(event.target.value).toFixed(2); if(isNaN(v)||v<0){alert("Valor inválido");event.target.value=0;}else{event.target.value=v;} }
+
+// Results display
+function mostrarMensagemResultados(r) {
+  if(r.icmsDifal<=0){mostrarMensagemNaoHaDifal(r);gerarMemoriaCalculo(r);return;}
+  const temFecep=document.getElementById("fecepCheckbox").checked;
+  mostrarResultadoInstitucional(r, temFecep);
+  gerarMemoriaCalculo(r);
+}
+
+function _timestampSimulacao() {
+  return new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
+function _avisoEstimativo() { return ''; }
+
+function mostrarMensagemNaoHaDifal(r) {
+  document.getElementById("resultBaseCalculo").innerHTML='';
+  document.getElementById("resultFecep").innerHTML='';
+  document.getElementById("resultCodigos").innerHTML='';
+  document.getElementById("btnEmitirNav").classList.add("hidden");
+  document.getElementById("codigosNav").classList.add("hidden");
+  document.getElementById("result").innerHTML=`
+    <div class="result-header-row">
+      <span class="result-titulo">Resumo Geral do Cálculo</span>
+      <span class="result-timestamp">Simulação realizada em ${_timestampSimulacao()}</span>
+    </div>
+    ${_avisoEstimativo()}
+    <div class="result-cards-row cols-2">
+      <div class="result-mcard">
+        <span class="result-mcard-label">Base de Cálculo</span>
+        <span class="result-mcard-value">${formatarReais(r.basetotal)}</span>
+      </div>
+      <div class="result-mcard total">
+        <span class="result-mcard-label">ICMS DIFAL a Recolher</span>
+        <span class="result-mcard-value">R$ 0,00</span>
+        <span class="result-mcard zero-note">Crédito de origem ≥ ICMS destino</span>
+      </div>
+    </div>`;
+}
+
+function mostrarResultadoInstitucional(r, temFecep) {
+  document.getElementById("resultBaseCalculo").innerHTML='';
+  document.getElementById("resultFecep").innerHTML='';
+  document.getElementById("resultCodigos").innerHTML='';
+
+  const fecepCard = temFecep
+    ? `<div class="result-mcard fecep">
+        <span class="result-mcard-label">Valor do FECEP a recolher</span>
+        <span class="result-mcard-value">${formatarReais(r.valorFecep)}</span>
+       </div>`
+    : '';
+
+  const cols = temFecep ? 'cols-3' : 'cols-2';
+
+  document.getElementById("result").innerHTML=`
+    <div class="result-header-row">
+      <span class="result-titulo">Resumo Geral do Cálculo</span>
+      <span class="result-timestamp">Simulação realizada em ${_timestampSimulacao()}</span>
+    </div>
+    ${_avisoEstimativo()}
+    <div class="result-cards-row ${cols}">
+      <div class="result-mcard">
+        <span class="result-mcard-label">Base de Cálculo</span>
+        <span class="result-mcard-value">${formatarReais(r.basetotal)}</span>
+      </div>
+      ${fecepCard}
+      <div class="result-mcard total">
+        <span class="result-mcard-label">ICMS DIFAL a Recolher</span>
+        <span class="result-mcard-value">${formatarReais(r.icmsDifal)}</span>
+      </div>
+    </div>`;
+
+  // Códigos na nav-bar
+  const codigosEl = document.getElementById("codigosNav");
+  codigosEl.innerHTML = temFecep
+    ? `<span class="cod-label">Códigos de Receita</span>DIFAL <strong>1317</strong> · FECEP <strong>9889</strong>`
+    : `<span class="cod-label">Código de Receita</span>DIFAL <strong>1317</strong>`;
+  codigosEl.classList.remove("hidden");
+  const _btn = document.getElementById("btnEmitirNav");
+  if (_btn) _btn.classList.remove("hidden");
+}
+
+function formatarReais(v) { return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function formatarPercentual(v) { return (v*100).toFixed(2)+'%'; }
+
+// ============================================================
+// MEMÓRIA DE CÁLCULO — colapsável por seção
+// ============================================================
+let memoriaExpandida = false;
+
+function toggleMemoria() {
+  memoriaExpandida = !memoriaExpandida;
+  const btn = document.getElementById('memToggleBtn');
+  const body = document.getElementById('memBody');
+  btn.setAttribute('aria-expanded', memoriaExpandida);
+  body.classList.toggle('open', memoriaExpandida);
+}
+
+function toggleSecao(id) {
+  const body = document.getElementById('memSec_' + id);
+  const btn = document.getElementById('memSecBtn_' + id);
+  const aberta = body.classList.toggle('open');
+  btn.setAttribute('aria-expanded', aberta);
+}
+
+function row(lbl, val, cls='') {
+  return `<div class="mem-row${cls?' '+cls:''}"><span class="mem-lbl">${lbl}</span><span class="mem-val">${val}</span></div>`;
+}
+
+function secao(id, titulo, linhas, aberta=true) {
+  return `<div class="mem-secao">
+    <button type="button" class="mem-secao-btn" id="memSecBtn_${id}" onclick="toggleSecao('${id}')" aria-expanded="${aberta}" aria-controls="memSec_${id}">
+      <span class="mem-secao-title">${titulo}</span>
+      <svg class="mem-secao-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="mem-secao-body${aberta?' open':''}" id="memSec_${id}">${linhas}</div>
+  </div>`;
+}
+
+function memToggleInline(btn) {
+  var body = btn.nextElementSibling;
+  var open = body.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var chev = btn.querySelector('.memoria-chevron');
+  if (chev) chev.style.transform = open ? 'rotate(180deg)' : '';
+}
+function memSecaoToggle(btn) {
+  var body = btn.nextElementSibling;
+  var open = body.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var chev = btn.querySelector('.mem-secao-chevron');
+  if (chev) chev.style.transform = open ? 'rotate(180deg)' : '';
+}
+function memSecaoInline(titulo, linhas) {
+  return '<div class="mem-secao">' +
+    '<button type="button" class="mem-secao-btn" aria-expanded="true" onclick="memSecaoToggle(this)">' +
+      '<span class="mem-secao-title">' + titulo + '</span>' +
+      '<svg class="mem-secao-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transform:rotate(180deg);"><polyline points="6 9 12 15 18 9"/></svg>' +
+    '</button>' +
+    '<div class="mem-secao-body open">' + linhas + '</div>' +
+  '</div>';
+}
+
+function gerarMemoriaCalculo(resultados) {
+  try {
+  const c = document.getElementById("memoriaCalculo");
+  if (!c) return;
+  // Lê valores dos campos de entrada (para display na seção 1)
+  const vOper = arredondar(parseFloat((document.getElementById("vOper")||{value:0}).value)||0),
+        icmsOrigemMerc = arredondar(parseFloat((document.getElementById("icmsdigitadomercadoria")||{value:0}).value)||0),
+        frete = arredondar(parseFloat((document.getElementById("frete")||{value:0}).value)||0),
+        ipi = arredondar(parseFloat((document.getElementById("ipi")||{value:0}).value)||0),
+        seguro = arredondar(parseFloat((document.getElementById("seguro")||{value:0}).value)||0),
+        outros = arredondar(parseFloat((document.getElementById("outros")||{value:0}).value)||0),
+        icmsOrigemFrete = arredondar(parseFloat((document.getElementById("icmsdigitadofrete")||{value:0}).value)||0),
+        alqInterna = parseFloat((document.getElementById("alqInterna")||{value:0}).value)/100,
+        alqInterestadualSelect = parseFloat((document.getElementById("alqInterestadual")||{value:0}).value)/100,
+        temFecep = !!(document.getElementById("fecepCheckbox")||{checked:false}).checked,
+        ehImportada = !!(document.getElementById('importadaSim')||{checked:false}).checked;
+
+  // Usa valores calculados de _lastCalc para garantir consistência com o resultado exibido
+  var _lc = window._lastCalc || {};
+  var icmsTotal = _lc.icmsTotal || 0;
+  var baseTotalSemReducao = _lc.baseTotal || 0;
+  const beneficios = obterBeneficiosBaseCalculo(),
+        red = definirReducaoBaseCalculo(beneficios);
+  const alqInterestadual = _lc.alqInterCalc || (_lc.alqInterEfet || alqInterestadualSelect);
+  const temConvenio = !!beneficios.get('temConvenio');
+  var alqInternaTotal = alqInterna;
+  if (temFecep) alqInternaTotal += 0.02;
+
+  // Seção 1 — Valores de Entrada
+  // Seção 1 — Todos os dados informados pelo usuário
+  const ufSelect = document.getElementById('estado');
+  const ufNome = ufSelect ? ufSelect.options[ufSelect.selectedIndex]?.text || '—' : '—';
+  const simplesVend = document.getElementById('simplesSimMercadoria')?.checked ? 'Sim' : 'Não';
+  const simplesTransp = document.getElementById('simplesSimFrete')?.checked ? 'Sim' : 'Não';
+  const benefSel = beneficios.get('temConvenio') ? 'Convênio ICMS 52/91' : beneficios.get('temReducao') ? 'Art. 24 do Anexo V' : 'Não';
+  const tipoProd = beneficios.get('ehMercadoriaAgricola') ? 'Agrícola' : 'Industrial';
+
+  // ── Seção 1 — Valores de Entrada ──
+  let s1 = row('UF de Origem', ufNome);
+  s1 += row('Mercadoria importada', ehImportada ? 'Sim (4%)' : 'Não');
+  s1 += row('Vendedor no Simples Nacional', simplesVend);
+  s1 += row('Transportadora no Simples Nacional', simplesTransp);
+  s1 += row('Benefício Fiscal no Destino', benefSel);
+  if (beneficios.get('temConvenio')) s1 += row('Tipo da Mercadoria (Conv. 52/91)', tipoProd);
+  s1 += row('Valor da Mercadoria (NF)', formatarReais(vOper));
+  s1 += row('ICMS origem destacado (mercadoria)', formatarReais(icmsOrigemMerc));
+  s1 += row('Frete', formatarReais(frete));
+  s1 += row('ICMS origem destacado (frete)', formatarReais(icmsOrigemFrete));
+  s1 += row('IPI', formatarReais(ipi));
+  s1 += row('Seguro', formatarReais(seguro));
+  s1 += row('Outras Despesas', formatarReais(outros));
+
+  // ── Seção 2 — Alíquotas ──
+  let s2 = row('Alíquota Interestadual' + (ehImportada ? ' (importado)' : ''), formatarPercentual(alqInterestadual));
+  s2 += row('Alíquota Interna (MT)', formatarPercentual(alqInterna));
+  if (temFecep) {
+    s2 += row('Alíquota adicional FECEP', '2,00%');
+    s2 += row('Alíquota Interna Total', formatarPercentual(alqInternaTotal), 'destaque');
+  }
+
+  // ── Seção 3 — ICMS Origem (NF) ──
+  var _lc_alqCalc = _lc.alqInterCalc || alqInterestadual;
+  var _ehConv52Mem = !!_lc.temConvenio52;
+  var _snMercMem = !!(document.getElementById('simplesSimMercadoria') && document.getElementById('simplesSimMercadoria').checked);
+  var icmsOrigLbl;
+  if (_ehConv52Mem && _snMercMem) {
+    icmsOrigLbl = 'ICMS origem — carga Conv. 52/91 (Simples Nacional)';
+  } else if (_ehConv52Mem) {
+    icmsOrigLbl = (icmsOrigemMerc <= 0) ? 'ICMS origem — carga Conv. 52/91 (hipotético)' : 'ICMS origem — carga Conv. 52/91';
+  } else if (_snMercMem) {
+    icmsOrigLbl = 'ICMS origem — calculado (Simples Nacional)';
+  } else {
+    icmsOrigLbl = (_lc.icmsOrigHipotetico || icmsOrigemMerc <= 0)
+      ? 'ICMS origem hipotético (sem recolhimento)'
+      : 'ICMS origem destacado na NF';
+  }
+  var _icmsOrigS3      = (_lc.icmsOrigMercDisplay  !== undefined) ? _lc.icmsOrigMercDisplay  : icmsOrigemMerc;
+  var _icmsFreteS3     = (_lc.icmsOrigFreteDisplay !== undefined) ? _lc.icmsOrigFreteDisplay : icmsOrigemFrete;
+  var _icmsOrigCalcS3  = _lc.icmsOrigMercEfet  || 0;
+  var _icmsFreteCalcS3 = _lc.icmsOrigFreteEfet || 0;
+  // determina se o ICMS utilizado foi o calculado (diferente do informado)
+  var _mercUsouCalc  = Math.abs(_icmsOrigCalcS3  - _icmsOrigS3)  > 0.005;
+  var _freteUsouCalc = Math.abs(_icmsFreteCalcS3 - _icmsFreteS3) > 0.005;
+  let s3 = row('ICMS origem destacado na NF', formatarReais(_icmsOrigS3));
+  s3 += row('ICMS frete origem', formatarReais(_icmsFreteS3));
+  if (_mercUsouCalc)  s3 += row('ICMS origem mercadoria calculado', formatarReais(_icmsOrigCalcS3));
+  if (_freteUsouCalc && frete > 0) s3 += row('ICMS frete origem calculado', formatarReais(_icmsFreteCalcS3));
+
+  // ── Seção 4 — Base de Cálculo destino ──
+  var _vMercCalc  = _lc.vMerc !== undefined ? _lc.vMerc : 0;
+  var _vMercNoIPI = arredondar(_vMercCalc - ipi);
+  var _vFreteL    = _lc.vFreteL  !== undefined ? _lc.vFreteL  : arredondar(frete);
+  var _vOutros    = _lc.vOutros  !== undefined ? _lc.vOutros  : arredondar(seguro + outros);
+  var _baseTotal  = _lc.baseTotal !== undefined ? _lc.baseTotal : baseTotalSemReducao;
+  var _baseCalc   = _baseTotal;
+
+  let s4 = row('Base de Cálculo Origem', '');
+  s4 += row('  Mercadoria / ICMS origem', formatarReais(_vMercNoIPI));
+  if (frete > 0)  s4 += row('  Frete s/ ICMS origem', formatarReais(_vFreteL));
+  if (ipi > 0)    s4 += row('  IPI', formatarReais(ipi));
+  if (seguro > 0) s4 += row('  Seguro', formatarReais(seguro));
+  if (outros > 0) s4 += row('  Outras despesas', formatarReais(outros));
+  if (red !== 1) {
+    s4 += row('Percentual de redução aplicado', (red * 100).toFixed(2) + '%');
+    s4 += row('Base de Cálculo Reduzida', formatarReais(_baseCalc), 'destaque');
+  } else {
+    s4 += row('Base de Cálculo', formatarReais(_baseCalc), 'destaque');
+  }
+
+  // ── Seção 5 — ICMS DIFAL ──
+  var _icmsTot        = _lc.icmsTotal !== undefined ? _lc.icmsTotal : icmsTotal;
+  var _icmsOrig       = _lc.icmsOrigMercEfet  || 0;
+  var _icmsDeducFrete = _lc.icmsOrigFreteEfet || 0;
+  // rótulos: "calculado" quando o valor deduzido difere do informado
+  var _lblMercDeduc  = _mercUsouCalc  ? '(−) ICMS Origem mercadoria calculado' : '(−) ICMS Origem mercadoria';
+  var _lblFreteDeduc = _freteUsouCalc ? '(−) ICMS Origem frete calculado'      : '(−) ICMS Origem frete';
+  let s5 = row('Valor total do ICMS', formatarReais(_icmsTot));
+  s5 += row(_lblMercDeduc, '(' + formatarReais(_icmsOrig) + ')');
+  if (frete > 0) s5 += row(_lblFreteDeduc, '(' + formatarReais(_icmsDeducFrete) + ')');
+  s5 += row('ICMS DIFAL a Recolher', formatarReais(resultados.icmsDifal), 'total');
+  if (temFecep) s5 += row('FECEP a recolher (2%)', formatarReais(resultados.valorFecep), 'total');
+
+
+  // Build self-contained memory HTML (no global ID dependencies)
+  var memHTML = '<div class="memoria-calculo">' +
+    '<button type="button" class="memoria-toggle-btn" aria-expanded="false" ' +
+    'onclick="memToggleInline(this)">' +
+      '<span class="memoria-toggle-left">' +
+        '<svg class="icon-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>' +
+        '<span class="memoria-title">Memória de Cálculo</span>' +
+        '<span class="memoria-toggle-badge">Detalhes</span>' +
+      '</span>' +
+      '<svg class="memoria-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>' +
+    '</button>' +
+    '<div class="memoria-body">' +
+      '<div class="memoria-content">' +
+        memSecaoInline('1. Valores de Entrada', s1) +
+        memSecaoInline('2. Alíquotas', s2) +
+        memSecaoInline('3. ICMS Origem (NF)', s3) +
+        memSecaoInline('4. Base de Cálculo destino', s4) +
+        memSecaoInline('5. ICMS DIFAL', s5) +
+      '</div>' +
+    '</div>' +
+  '</div>';
+
+  // Write to memSlot (inside result card) or fallback to hidden #memoriaCalculo
+  var memSlot = document.getElementById('memoriaCalculo-inline');
+  if (memSlot) {
+    memSlot.innerHTML = memHTML;
+  } else {
+    c.innerHTML = memHTML;
+    c.classList.remove("hidden");
+  }
+  } catch(e) { console.error('Memória de cálculo:', e); }
+}
+
+function imprimirCalculo() {
+  const mem = document.getElementById("memoriaCalculo");
+  if (mem && mem.classList.contains("hidden")) mem.classList.remove("hidden");
+  const btn = document.getElementById('memToggleBtn');
+  const body = document.getElementById('memBody');
+  if (btn) btn.setAttribute('aria-expanded', 'true');
+  if (body) body.classList.add('open');
+  document.querySelectorAll('#sefaz-difal-app .mem-secao-body').forEach(b => b.classList.add('open'));
+  document.querySelectorAll('#sefaz-difal-app .mem-secao-btn').forEach(b => b.setAttribute('aria-expanded','true'));
+  memoriaExpandida = true;
+  window.print();
+}
+
+function imprimirResultadoContrib() {
+  // Expande memória se existir
+  const mem = document.getElementById("memoriaCalculo");
+  if (mem) { mem.style.display = 'block'; mem.classList.remove('hidden'); }
+  document.querySelectorAll('#sefaz-difal-app .mem-secao-body').forEach(b => b.classList.add('open'));
+  window.print();
+}
+
+function imprimirResultadoNC() {
+  window.print();
+}
+
+
+// ============================================================
+// MODO: CONTRIBUINTE / NÃO CONTRIBUINTE
+// ============================================================
+let modoAtual = 'contrib';
+
+function selecionarModo(modo) {
+  modoAtual = modo;
+  var wC = document.getElementById('wrapperContrib');
+  var wN = document.getElementById('wrapperNao');
+  var cC = document.getElementById('modeCardContrib');
+  var cN = document.getElementById('modeCardNao');
+  var title = document.getElementById('app-main-title');
+  var desc  = document.getElementById('app-main-desc');
+  if (modo === 'contrib') {
+    wC.style.cssText = 'display:block';
+    wN.style.cssText = 'display:none';
+    cC.classList.add('active'); cC.setAttribute('aria-pressed','true');
+    cN.classList.remove('active'); cN.setAttribute('aria-pressed','false');
+    if(title) title.textContent = 'Simulador do ICMS DIFAL';
+    if(desc)  desc.textContent  = 'Cálculo do Diferencial de Alíquota (DIFAL) do ICMS';
+    updateStepper(false);
+  } else {
+    wC.style.cssText = 'display:none';
+    wN.style.cssText = 'display:block';
+    cN.classList.add('active'); cN.setAttribute('aria-pressed','true');
+    cC.classList.remove('active'); cC.setAttribute('aria-pressed','false');
+    if(title) title.textContent = 'Simulador do ICMS DIFAL';
+    if(desc)  desc.textContent  = 'Use esta calculadora para apurar os valores do DIFAL a serem destacados e informados na Nota Fiscal antes da saída da mercadoria.';
+    setTimeout(function(){ var h=document.getElementById('nc-heading'); if(h) h.focus(); }, 100);
+  }
+}
+
+// ============================================================
+// NÃO CONTRIBUINTE — LÓGICA
+// ============================================================
+function toggleNcMemoria(btn) {
+  var expanded = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+  btn.nextElementSibling.classList.toggle('open', !expanded);
+  btn.querySelector('svg.mem-chev').style.transform = expanded ? '' : 'rotate(180deg)';
+}
+
+function gerarMemoriaNc(d) {
+  var c = document.getElementById('nc-memoria');
+  if (!c) return;
+  function rowNc(l,v) {
+    return '<div style="display:flex;justify-content:space-between;padding:.2rem 0;border-bottom:1px solid #f0f0f0;font-size:.8125rem;">' +
+      '<span style="color:#6B7280;">'+l+'</span>' +
+      '<span style="font-weight:700;">'+v+'</span></div>';
+  }
+  var rows =
+    rowNc('Base de Cálculo informada', 'R$ ' + d.vOper.toLocaleString('pt-BR',{minimumFractionDigits:2})) +
+    rowNc('Mercadoria importada', d.ncImportada ? 'Sim (4%)' : 'Não') +
+    rowNc('Benefício fiscal', d.benefSel) +
+    rowNc('Alíquota interestadual', d.alqInter + '%') +
+    rowNc('Alíquota interna (MT)', d.alqInt + '%') +
+    rowNc('Base de Cálculo DIFAL', 'R$ ' + d.baseCalc.toLocaleString('pt-BR',{minimumFractionDigits:2})) +
+    (d.fecepVal > 0 ? rowNc('FECEP a recolher', 'R$ ' + d.fecepVal.toLocaleString('pt-BR',{minimumFractionDigits:2})) : '') +
+    rowNc('ICMS DIFAL a recolher', 'R$ ' + d.icmsDifal.toLocaleString('pt-BR',{minimumFractionDigits:2}));
+
+  c.innerHTML =
+    '<div class="memoria-calculo" style="margin-top:1rem;">' +
+      '<button type="button" class="memoria-toggle-btn" onclick="toggleNcMemoria(this)" aria-expanded="false" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.875rem 1.25rem;background:#f9fafb;border:none;cursor:pointer;border-bottom:1.5px solid #E5E7EB;border-radius:.875rem .875rem 0 0;">' +
+        '<span style="display:flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:700;color:#111827;">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1rem;height:1rem;"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>' +
+          'Memória de Cálculo' +
+          '<span style="font-size:.625rem;font-weight:700;color:#2535a0;background:#e8eaf6;border-radius:9999px;padding:.125rem .5rem;text-transform:uppercase;letter-spacing:.04em;">Detalhes</span>' +
+        '</span>' +
+        '<svg class="mem-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:1rem;height:1rem;color:#9CA3AF;transition:transform 250ms;"><polyline points="6 9 12 15 18 9"/></svg>' +
+      '</button>' +
+      '<div class="memoria-body" style="padding:1rem 1.25rem;background:#fff;border:1.5px solid #E5E7EB;border-top:none;border-radius:0 0 .875rem .875rem;">' +
+        rows +
+      '</div>' +
+    '</div>';
+}
+
+
+function ncToggleImportada() {
+  var importada = document.getElementById('nc-importadaSim').checked;
+  var divEstado = document.getElementById('nc-div-estado');
+  var hintEl = document.getElementById('nc-alq-hint');
+  var valEl  = document.getElementById('nc-alq-val');
+  if (importada) {
+    divEstado.style.display = 'none';
+    if (hintEl) { hintEl.style.display = 'block'; valEl.textContent = '4%'; }
+  } else {
+    divEstado.style.display = '';
+    if (hintEl) hintEl.style.display = 'none';
+  }
+  ncLimparResultado();
+}
+
+function ncAtualizarAliquotas() {
+  var importada = document.getElementById('nc-importadaSim') && document.getElementById('nc-importadaSim').checked;
+  if (importada) return; // alíquota já definida como 4% pelo toggle
+  const v = parseInt(document.getElementById('nc-estado').value);
+  const hint = document.getElementById('nc-alq-hint');
+  const val  = document.getElementById('nc-alq-val');
+  if (v) { hint.style.display='block'; val.textContent = v + '%'; }
+  else   { hint.style.display='none'; }
+  ncLimparResultado();
+}
+
+function ncDefinirBeneficio() {
+  const conv  = document.getElementById('nc-convenio').checked;
+  const reduc = document.getElementById('nc-reducaoBase').checked;
+  const nao   = document.getElementById('nc-beneficioNao').checked;
+  document.getElementById('nc-divTipo').classList.toggle('hidden', !conv);
+  document.getElementById('nc-divReducaoSelect').classList.toggle('hidden', !reduc);
+  // FECEP: só disponível sem benefício
+  const fecepCard = document.getElementById('nc-divFecep');
+  fecepCard.style.opacity = (conv || reduc) ? '0.45' : '1';
+  fecepCard.style.pointerEvents = (conv || reduc) ? 'none' : '';
+  if (conv || reduc) { document.getElementById('nc-fecepCheckbox').checked = false; ncDefinirFecep(); }
+  ncLimparResultado();
+}
+
+function ncDefinirFecep() { ncLimparResultado(); }
+
+function ncLimparResultado() {
+  const r = document.getElementById('nc-results');
+  r.classList.add('hidden');
+}
+
+function ncLimpar() {
+  document.getElementById('nc-importadaNao').checked = true;
+  var divEst = document.getElementById('nc-div-estado');
+  if(divEst) divEst.style.display = '';
+  document.getElementById('nc-estado').selectedIndex = 0;
+  document.getElementById('nc-alq-hint').style.display='none';
+  document.getElementById('nc-vOper').value = '0.00';
+  document.getElementById('nc-frete').value = '0.00';
+  document.getElementById('nc-alqInterna').value = '17'; // 17%
+  document.querySelectorAll('input[name="nc-beneficios"]').forEach(r => r.checked = false);
+  document.getElementById('nc-beneficioNao').checked = true;
+  document.querySelectorAll('input[name="nc-tipoProd"]').forEach(r => r.checked = false);
+  document.getElementById('nc-divTipo').classList.add('hidden');
+  document.getElementById('nc-divReducaoSelect').classList.add('hidden');
+  document.getElementById('nc-reducaoSelect').selectedIndex = 0;
+  document.getElementById('nc-fecepCheckbox').checked = false;
+  document.getElementById('nc-divFecep').style.opacity='1';
+  document.getElementById('nc-divFecep').style.pointerEvents='';
+  ncLimparResultado();
+}
+
+function ncFormatarReais(v) { return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+
+function ncAtualizarReducaoSelect() {
+  const sel = document.getElementById('nc-reducaoSelect');
+  const opt = sel.options[sel.selectedIndex];
+  const isFung = opt && opt.dataset.fungefaz === 'true';
+  const fi = document.getElementById('nc-fungefaz-info');
+  if (fi) fi.classList.toggle('hidden', !isFung);
+}
+
+function ncNovaSimulacao() {
+  document.getElementById('nc-results').classList.add('hidden');
+  ['nc-btnEmitir','nc-btnPrint','nc-btnNova'].forEach(id => { var el=document.getElementById(id); if(el) el.style.display='none'; });
+  document.getElementById('nc-resultBase').innerHTML='';
+  document.getElementById('nc-result-cards').innerHTML='';
+  document.getElementById('nc-memoria').innerHTML='';
+  // Reset form fields
+  ['nc-vOper','nc-frete'].forEach(id => { var el=document.getElementById(id); if(el) el.value='0.00'; });
+}
+
+function ncCalcular() {
+  const vOper   = parseFloat(document.getElementById('nc-vOper').value) || 0;
+  const frete   = parseFloat(document.getElementById('nc-frete').value) || 0;
+  const alqInt  = parseFloat(document.getElementById('nc-alqInterna').value) / 100;
+  const alqInt_ = parseFloat(document.getElementById('nc-alqInterna').value);
+  var ncImportada = document.getElementById('nc-importadaSim') && document.getElementById('nc-importadaSim').checked;
+  var alqInterV = ncImportada ? 4 : parseInt(document.getElementById('nc-estado').value);
+
+  // Validações
+  if (!ncImportada && (!document.getElementById('nc-estado').value || isNaN(alqInterV))) { alert('Selecione o Estado de origem.'); return; }
+  if (!document.getElementById('nc-alqInterna').value || isNaN(alqInt) || alqInt <= 0) { alert('Selecione a alíquota interna (MT).'); return; }
+  if (!vOper || vOper <= 0) { alert('Informe o valor da mercadoria.'); return; }
+
+  const alqInter = alqInterV / 100;
+  const conv  = document.getElementById('nc-convenio').checked;
+  const reduc = document.getElementById('nc-reducaoBase').checked;
+  const nao   = document.getElementById('nc-beneficioNao').checked;
+  const fecep = document.getElementById('nc-fecepCheckbox').checked;
+  const base  = vOper + frete;
+
+  // Percentual de redução
+  let red = 1.0;
+  let temFungefaz = false;
+  let fungefazVal = 0;
+
+  if (conv) {
+    const agric = document.getElementById('nc-agricola').checked;
+    const ind   = document.getElementById('nc-industrial').checked;
+    if (!agric && !ind) { alert('Selecione o tipo de mercadoria (Agrícola ou Industrial).'); return; }
+    red = agric ? 0.3295 : 0.5177;
+  } else if (reduc) {
+    const sel = document.getElementById('nc-reducaoSelect');
+    const v   = parseFloat(sel.value);
+    if (isNaN(v) || sel.selectedIndex === 0) { alert('Selecione o artigo do Anexo V do RICMS-MT.'); return; }
+    red = v;
+    temFungefaz = sel.options[sel.selectedIndex].dataset.fungefaz === 'true';
+  }
+
+  let alqIntTotal = alqInt;
+  let fecepVal = 0;
+  if (fecep && nao) { alqIntTotal = alqInt + 0.02; }
+
+  // Fórmula não contribuinte — base dupla por dentro
+  // ICMS DIFAL = [BC × (alqInt − alqInter)] / (1 − alqInt)
+  let icmsDifal, baseCalc;
+
+  if (nao && !fecep) {
+    baseCalc  = base / (1 - alqInt);
+    icmsDifal = base * (alqInt - alqInter) / (1 - alqInt);
+  } else if (nao && fecep) {
+    baseCalc  = base / (1 - alqIntTotal);
+    icmsDifal = base * (alqInt - alqInter) / (1 - alqIntTotal);
+    fecepVal  = base * 0.02 / (1 - alqIntTotal);
+  } else {
+    // Com benefício (redução de BC)
+    baseCalc  = base * red / (1 - alqInt);
+    icmsDifal = base * red * (alqInt - alqInter) / (1 - alqInt);
+  }
+
+  if (temFungefaz) {
+    // FUNGEFAZ: 8,823% sobre base da operação
+    fungefazVal = (0.08823 * base * (alqInt - alqInter)) / (1 - alqInt);
+  }
+
+  // Renderizar resultado
+  const r = document.getElementById('nc-results');
+  r.classList.remove('hidden');
+
+  const labelBC = (conv || reduc) ? 'Base de Cálculo Reduzida' : 'Base de Cálculo';
+  document.getElementById('nc-resultBase').innerHTML = `
+    <div class="result-header-row" style="margin-bottom:.75rem;">
+      <span class="result-titulo" style="font-size:1rem;font-weight:400;color:#111827;">Resumo do Cálculo</span>
+      <span class="result-timestamp">Simulação realizada em ${_timestampSimulacao()}</span>
+    </div>`;
+
+  // Cards de resultado
+  // Cards de resultado
+  let cardsHtml = '<div style="flex:1;min-width:150px;background:#fff;border:1px solid #E5E7EB;border-radius:.75rem;padding:1rem 1.25rem;border-top:4px solid #243352;">'
+    + '<span class="result-mcard-label">' + labelBC + '</span>'
+    + '<span class="result-mcard-value">' + ncFormatarReais(baseCalc) + '</span></div>';
+  if (fecep && nao) cardsHtml += '<div style="flex:1;min-width:150px;background:#f9f7f2;border:1px solid #E5E7EB;border-radius:.75rem;padding:1rem 1.25rem;border-top:4px solid #c8b99a;">'
+    + '<span class="result-mcard-label">FECEP a recolher</span>'
+    + '<span class="result-mcard-value">' + ncFormatarReais(fecepVal) + '</span></div>';
+  if (temFungefaz) cardsHtml += '<div style="flex:1;min-width:150px;background:#fff;border:1px solid #E5E7EB;border-radius:.75rem;padding:1rem 1.25rem;border-top:4px solid #243352;">'
+    + '<span class="result-mcard-label">FUNGEFAZ a recolher</span>'
+    + '<span class="result-mcard-value">' + ncFormatarReais(fungefazVal) + '</span></div>';
+  cardsHtml += '<div style="flex:1;min-width:150px;background:#e0e5c2;border:1px solid #b8c294;border-radius:.75rem;padding:1rem 1.25rem;border-top:4px solid #5a6e1f;">'
+    + '<span class="result-mcard-label">ICMS DIFAL a recolher</span>'
+    + '<span class="result-mcard-value">' + ncFormatarReais(icmsDifal) + '</span></div>';
+  document.getElementById('nc-result-cards').innerHTML = cardsHtml;
+
+  // Códigos de receita
+  let codHtml = `<div class="nc-codigos"><div class="nc-codigos-title">Códigos de Receita</div>`;
+  codHtml += `<div class="nc-cod-row"><span><strong>ICMS DIFAL</strong> — por operação (remetente sem IE)</span><span><strong>6666</strong></span></div>`;
+  codHtml += `<div class="nc-cod-row"><span><strong>ICMS DIFAL</strong> — por operação (remetente com IE)</span><span><strong>6668</strong></span></div>`;
+  codHtml += `<div class="nc-cod-row"><span><strong>ICMS DIFAL</strong> — recolhimento mensal</span><span><strong>6667</strong></span></div>`;
+  if (fecep && nao) {
+    codHtml += `<div class="nc-cod-row"><span><strong>FECEP</strong> — por operação (sem IE)</span><span><strong>9879</strong></span></div>`;
+    codHtml += `<div class="nc-cod-row"><span><strong>FECEP</strong> — por operação (com IE)</span><span><strong>9878</strong></span></div>`;
+    codHtml += `<div class="nc-cod-row"><span><strong>FECEP</strong> — mensal</span><span><strong>9880</strong></span></div>`;
+  }
+  if (temFungefaz) {
+    codHtml += `<div class="nc-cod-row"><span><strong>FUNGEFAZ</strong> — Fundo Estadual de Gestão de Fontes de Água</span><span><strong>9726</strong></span></div>`;
+  }
+  codHtml += `</div>`;
+  document.getElementById('nc-memoria').innerHTML = codHtml;
+
+  document.getElementById('nc-btnEmitir').style.display = 'inline-flex';
+  var ncPrint = document.getElementById('nc-btnPrint'); if(ncPrint) ncPrint.style.display = 'inline-flex';
+  var ncNova = document.getElementById('nc-btnNova'); if(ncNova) ncNova.style.display = '';
+  // Gerar memória NC
+  gerarMemoriaNc({vOper: vOper+frete, alqInt: alqInt_, alqInter: alqInterV, baseCalc: baseCalc, icmsDifal: icmsDifal, fecepVal: fecepVal, ncImportada: ncImportada, benefSel: (nao?'Não':conv?'Conv. 52/91':'Anexo V'), red: red});
+  r.scrollIntoView({ behavior:'smooth' });
+}
+
+// ============================================================
+// TOOLTIPS — abre/fecha popovers de orientação
+// ============================================================
+function toggleTooltip(id) {
+  const pop = document.getElementById(id);
+  if (!pop) return;
+  const isOpen = pop.classList.contains('open');
+  // Fecha todos os outros e reseta z-index
+  document.querySelectorAll('#sefaz-difal-app .tooltip-popover.open').forEach(p => {
+    p.classList.remove('open');
+    p.style.top = ''; p.style.bottom = '';
+    const anchor = p.closest('.tooltip-anchor');
+    if (anchor) anchor.style.zIndex = '';
+    const btn = anchor ? anchor.querySelector('.tooltip-btn') : null;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  });
+  if (!isOpen) {
+    pop.classList.add('open');
+    // Eleva o anchor acima dos demais elementos do grid
+    const anchor = pop.closest('.tooltip-anchor');
+    if (anchor) anchor.style.zIndex = '500';
+    const triggerBtn = anchor ? anchor.querySelector('.tooltip-btn') : null;
+    if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'true');
+    // Reposiciona para cima se sair do viewport
+    requestAnimationFrame(function() {
+      var rect = pop.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight - 16) {
+        pop.style.top = 'auto';
+        pop.style.bottom = 'calc(100% + 0.5rem)';
+      }
+    });
+  }
+}
+
+// Fecha ao clicar fora
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('#sefaz-difal-app .tooltip-anchor')) {
+    document.querySelectorAll('#sefaz-difal-app .tooltip-popover.open').forEach(p => {
+      p.classList.remove('open');
+      p.style.top = ''; p.style.bottom = '';
+      const anchor = p.closest('.tooltip-anchor');
+      if (anchor) anchor.style.zIndex = '';
+      const btn = anchor ? anchor.querySelector('.tooltip-btn') : null;
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+});
+
+// Fecha com Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('#sefaz-difal-app .tooltip-popover.open').forEach(p => {
+      p.classList.remove('open');
+      const btn = p.closest('.tooltip-anchor')?.querySelector('.tooltip-btn');
+      if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+    });
+  }
+});
+
+// Event listeners
+["vOper","frete","ipi","seguro","outros","icmsdigitadomercadoria","icmsdigitadofrete"].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener("change",validateAndFormatInput);});
+</script>
+</body>
+</html><div class="panel-card"`;
+
+  // Cards de resultado
+  const _cardStyle = 'flex:1;min-width:150px;background:#fff;border:1px solid #E5E7EB;border-radius:.75rem;padding:1rem 1.25rem;border-top:4px solid #243352;';
+  const _cardFecepStyle = 'flex:1;min-width:150px;background:#fff;border:1px solid #E5E7EB;border-radius:.75rem;padding:1rem 1.25rem;border-top:4px solid #ddd7cb;';
+  const _cardTotalStyle = 'flex:1;min-width:150px;background:#e0e5c2;border:1px solid #b8c294;border-radius:.75rem;padding:1rem 1.25rem;border-top:4px solid #5a6e1f;';
+  let cardsHtml = `<div style="${_cardStyle}"><span class="result-mcard-label">${labelBC}</span><span class="result-mcard-value">${ncFormatarReais(baseCalc)}</span></div>`;
+  if (fecep && nao) cardsHtml += `<div style="${_cardFecepStyle}"><span class="result-mcard-label">FECEP a recolher</span><span class="result-mcard-value">${ncFormatarReais(fecepVal)}</span></div>`;
+  if (temFungefaz) cardsHtml += `<div style="${_cardStyle}"><span class="result-mcard-label">FUNGEFAZ a recolher</span><span class="result-mcard-value">${ncFormatarReais(fungefazVal)}</span></div>`;
+  cardsHtml += `<div style="${_cardTotalStyle}"><span class="result-mcard-label">ICMS DIFAL a recolher</span><span class="result-mcard-value">${ncFormatarReais(icmsDifal)}</span></div>`;
+  document.getElementById('nc-result-cards').innerHTML = cardsHtml;
+
+  // Códigos de receita
+  let codHtml = `<div class="nc-codigos"><div class="nc-codigos-title">Códigos de Receita</div>`;
+  codHtml += `<div class="nc-cod-row"><span><strong>ICMS DIFAL</strong> — por operação (remetente sem IE)</span><span><strong>6666</strong></span></div>`;
+  codHtml += `<div class="nc-cod-row"><span><strong>ICMS DIFAL</strong> — por operação (remetente com IE)</span><span><strong>6668</strong></span></div>`;
+  codHtml += `<div class="nc-cod-row"><span><strong>ICMS DIFAL</strong> — recolhimento mensal</span><span><strong>6667</strong></span></div>`;
+  if (fecep && nao) {
+    codHtml += `<div class="nc-cod-row"><span><strong>FECEP</strong> — por operação (sem IE)</span><span><strong>9879</strong></span></div>`;
+    codHtml += `<div class="nc-cod-row"><span><strong>FECEP</strong> — por operação (com IE)</span><span><strong>9878</strong></span></div>`;
+    codHtml += `<div class="nc-cod-row"><span><strong>FECEP</strong> — mensal</span><span><strong>9880</strong></span></div>`;
+  }
+  if (temFungefaz) {
+    codHtml += `<div class="nc-cod-row"><span><strong>FUNGEFAZ</strong> — Fundo Estadual de Gestão de Fontes de Água</span><span><strong>9726</strong></span></div>`;
+  }
+  codHtml += `</div>`;
+  document.getElementById('nc-memoria').innerHTML = codHtml;
+
+  document.getElementById('nc-btnEmitir').style.display = 'inline-flex';
+  var ncPrint = document.getElementById('nc-btnPrint'); if(ncPrint) ncPrint.style.display = 'inline-flex';
+  var ncNova = document.getElementById('nc-btnNova'); if(ncNova) ncNova.style.display = '';
+  // Gerar memória NC
+  gerarMemoriaNc({vOper: vOper+frete, alqInt: alqInt_, alqInter: alqInterV, baseCalc: baseCalc, icmsDifal: icmsDifal, fecepVal: fecepVal, ncImportada: ncImportada, benefSel: (nao?'Não':conv?'Conv. 52/91':'Anexo V'), red: red});
+  r.scrollIntoView({ behavior:'smooth' });
+}
+
+// ============================================================
+// TOOLTIPS — abre/fecha popovers de orientação
+// ============================================================
+function toggleTooltip(id) {
+  const pop = document.getElementById(id);
+  if (!pop) return;
+  const isOpen = pop.classList.contains('open');
+  // Fecha todos os outros e reseta z-index
+  document.querySelectorAll('#sefaz-difal-app .tooltip-popover.open').forEach(p => {
+    p.classList.remove('open');
+    p.style.top = ''; p.style.bottom = '';
+    const anchor = p.closest('.tooltip-anchor');
+    if (anchor) anchor.style.zIndex = '';
+    const btn = anchor ? anchor.querySelector('.tooltip-btn') : null;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  });
+  if (!isOpen) {
+    pop.classList.add('open');
+    // Eleva o anchor acima dos demais elementos do grid
+    const anchor = pop.closest('.tooltip-anchor');
+    if (anchor) anchor.style.zIndex = '500';
+    const triggerBtn = anchor ? anchor.querySelector('.tooltip-btn') : null;
+    if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'true');
+    // Reposiciona para cima se sair do viewport
+    requestAnimationFrame(function() {
+      var rect = pop.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight - 16) {
+        pop.style.top = 'auto';
+        pop.style.bottom = 'calc(100% + 0.5rem)';
+      }
+    });
+  }
+}
+
+// Fecha ao clicar fora
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('#sefaz-difal-app .tooltip-anchor')) {
+    document.querySelectorAll('#sefaz-difal-app .tooltip-popover.open').forEach(p => {
+      p.classList.remove('open');
+      p.style.top = ''; p.style.bottom = '';
+      const anchor = p.closest('.tooltip-anchor');
+      if (anchor) anchor.style.zIndex = '';
+      const btn = anchor ? anchor.querySelector('.tooltip-btn') : null;
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+});
+
+// Fecha com Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('#sefaz-difal-app .tooltip-popover.open').forEach(p => {
+      p.classList.remove('open');
+      const btn = p.closest('.tooltip-anchor')?.querySelector('.tooltip-btn');
+      if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+    });
+  }
+});
+
+// Event listeners
+["vOper","frete","ipi","seguro","outros","icmsdigitadomercadoria","icmsdigitadofrete"].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener("change",validateAndFormatInput);});
+</script>
+</body>
+</html><div class="panel-card" 
